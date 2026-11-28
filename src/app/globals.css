@@ -363,7 +363,8 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .meal-chip-copy b { font-size: 13px; }
   .meal-chip-copy small { font-size: 10px; }
   .placement-dot { width: 7px; height: 7px; }
-  .meal-chip > button, .product-chip button { width: 30px; height: 30px; }
+  .meal-chip { padding-right: 48px; }
+  .meal-chip > button, .product-chip button { width: 40px; height: 40px; }
   .add-meal { min-height: 44px; border-radius: 10px; font-size: 14px; }
   .add-meal small { right: 13px; font-size: 12px; }
   .products-section { margin-top: 24px; }
@@ -397,16 +398,19 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .check-control { width: 26px; height: 26px; }
   .check-name { font-size: 14px; }
   .category-label { max-width: 90px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-  .row-action, .entity-actions button { width: 36px; height: 36px; }
-  .inline-edit, .check-row select { min-height: 38px; font-size: 16px; }
+  .row-action, .entity-actions button { width: 44px; height: 44px; }
+  .entity-actions { gap: 4px; }
+  .icon-button { width: 44px; height: 44px; }
+  .inline-edit, .check-row select { min-height: 44px; font-size: 16px; }
   .add-from-library { min-height: 46px; font-size: 14px; }
   .other-form input { height: 46px; font-size: 16px; }
-  .other-form button { font-size: 14px; }
+  .other-form button { min-height: 46px; padding: 0 8px; font-size: 14px; }
+  .text-button { min-height: 44px; padding: 0 2px; }
   .empty-card h2 { font-size: 24px; }
   .empty-card p { font-size: 14px; }
   .library-page .page-heading { align-items: center; }
   .library-switch { width: 100%; }
-  .library-switch button { flex: 1; justify-content: center; gap: 5px; min-height: 42px; padding: 0 5px; font-size: 13px; }
+  .library-switch button { flex: 1; justify-content: center; gap: 5px; min-height: 44px; padding: 0 5px; font-size: 13px; }
   .library-switch button span { font-size: 12px; }
   .search-field { height: 48px; }
   .search-field input { font-size: 16px; }
@@ -468,7 +472,8 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .auth-field { font-size: 13px; }
   .auth-field input { height: 50px; font-size: 16px; }
   .auth-account { font-size: 13px; }
-  .auth-edit { min-height: 32px; font-size: 12px; }
+  .auth-edit { min-height: 44px; padding: 0 12px; font-size: 12px; }
+  .auth-switch button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
   .auth-submit { min-height: 50px; font-size: 15px; }
   .auth-switch { font-size: 14px; }
   .auth-footer { padding: 0 16px 22px; }
