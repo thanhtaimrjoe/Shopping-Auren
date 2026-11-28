@@ -397,7 +397,9 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .check-row, .check-row-toggle { min-height: 50px; }
   .check-control { width: 26px; height: 26px; }
   .check-name { font-size: 14px; }
-  .category-label { max-width: 90px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+  .check-row-toggle { flex-wrap: wrap; row-gap: 1px; padding-top: 6px; padding-bottom: 6px; }
+  .check-row-toggle .check-control { align-self: center; }
+  .category-label { flex-basis: 100%; padding-left: 36px; font-size: 12px; }
   .row-action, .entity-actions button { width: 44px; height: 44px; }
   .entity-actions { gap: 4px; }
   .icon-button { width: 44px; height: 44px; }

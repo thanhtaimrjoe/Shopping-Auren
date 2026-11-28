@@ -38,6 +38,7 @@ Bằng chứng chi tiết: `_legacy/audit-2026-11-12.md` (audit 2026-11-12, read
 | AUR-18 | P1 | Mỗi `visibilitychange` Supabase phát lại `SIGNED_IN` → `loadSession` chạy lại → `setLoaded(false)` unmount cả app: loading hiện lại, cuộn về 0, nạp lại 10 endpoint REST | CMP-01, NFR-01 | fix | #23 |
 | AUR-19 | P2 | Ở khổ ≤ 800px nhiều nút thao tác chính dưới 44×44 (sửa/xoá 36×36 cách nhau 2px, gỡ chip 30×30, "Thêm" 50×23, "Xem" 48×30, "Đổi" 32, "Đăng ký" 65×23); dễ xoá nhầm dữ liệu | NFR-01 | fix | #24 |
 | AUR-20 | P2 | Toast mobile neo `bottom: 88px` nên khi ở cuối trang Checklist nó chồng lên "Hoàn tất mua sắm" và "Xóa Checklist" (khoảng 2,6s không bấm được) | NFR-01 | fix | #25 |
+| AUR-21 | P3 | `.category-label` mobile bị `max-width: 90px` + ellipsis nên nhãn dài ("Chăm sóc cá nhân": 101/90px) không đọc được, không có `title` hay cách xem đủ | NFR-01, FR-07 | fix | #26 |
 
 ## Ghi chú trạng thái (không phải lỗi code)
 
