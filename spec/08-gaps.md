@@ -35,6 +35,7 @@ Bằng chứng chi tiết: `_legacy/audit-2026-11-12.md` (audit 2026-11-12, read
 | AUR-13 | P2 | Lưu lỗi không rollback UI; message che nguyên nhân | BR-09 | **fixed** (PR #16) | #9 |
 | AUR-14 | P3 | `tsc --noEmit` fail khi chưa `next build` | `07` đã có → workflow ở #5 | fix | #11 |
 | AUR-16 | P2 | `anon` có đủ quyền DML trên cả 10 bảng (default privileges của Supabase); RLS vẫn chặn vì không có policy cho `anon` | `04` §2.4, NFR-02 | **fixed** (PR #20) | — |
+| AUR-17 | P2 | Trạng thái rỗng ở khổ ≤ 800px cuộn thừa đúng 132px (= `padding-top: 56px` + `padding-bottom: 76px` của `.app-shell`) do `.main-area` có `min-height: 100vh` lồng trong shell cũng `100vh`; áp cho cả 4 tab, không riêng Checklist | NFR-01 | fix | #22 |
 | AUR-18 | P1 | Mỗi `visibilitychange` Supabase phát lại `SIGNED_IN` → `loadSession` chạy lại → `setLoaded(false)` unmount cả app: loading hiện lại, cuộn về 0, nạp lại 10 endpoint REST | CMP-01, NFR-01 | fix | #23 |
 | AUR-19 | P2 | Ở khổ ≤ 800px nhiều nút thao tác chính dưới 44×44 (sửa/xoá 36×36 cách nhau 2px, gỡ chip 30×30, "Thêm" 50×23, "Xem" 48×30, "Đổi" 32, "Đăng ký" 65×23); dễ xoá nhầm dữ liệu | NFR-01 | fix | #24 |
 | AUR-20 | P2 | Toast mobile neo `bottom: 88px` nên khi ở cuối trang Checklist nó chồng lên "Hoàn tất mua sắm" và "Xóa Checklist" (khoảng 2,6s không bấm được) | NFR-01 | fix | #25 |
