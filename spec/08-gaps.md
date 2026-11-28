@@ -37,6 +37,7 @@ Bằng chứng chi tiết: `_legacy/audit-2026-11-12.md` (audit 2026-11-12, read
 | AUR-16 | P2 | `anon` có đủ quyền DML trên cả 10 bảng (default privileges của Supabase); RLS vẫn chặn vì không có policy cho `anon` | `04` §2.4, NFR-02 | **fixed** (PR #20) | — |
 | AUR-18 | P1 | Mỗi `visibilitychange` Supabase phát lại `SIGNED_IN` → `loadSession` chạy lại → `setLoaded(false)` unmount cả app: loading hiện lại, cuộn về 0, nạp lại 10 endpoint REST | CMP-01, NFR-01 | fix | #23 |
 | AUR-19 | P2 | Ở khổ ≤ 800px nhiều nút thao tác chính dưới 44×44 (sửa/xoá 36×36 cách nhau 2px, gỡ chip 30×30, "Thêm" 50×23, "Xem" 48×30, "Đổi" 32, "Đăng ký" 65×23); dễ xoá nhầm dữ liệu | NFR-01 | fix | #24 |
+| AUR-20 | P2 | Toast mobile neo `bottom: 88px` nên khi ở cuối trang Checklist nó chồng lên "Hoàn tất mua sắm" và "Xóa Checklist" (khoảng 2,6s không bấm được) | NFR-01 | fix | #25 |
 
 ## Ghi chú trạng thái (không phải lỗi code)
 
