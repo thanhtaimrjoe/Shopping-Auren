@@ -74,22 +74,34 @@ export default function HomePage() {
   const [draggingPlacement, setDraggingPlacement] = useState<MealPlacement | null>(null);
   const [dragOverDay, setDragOverDay] = useState<Weekday | null>(null);
   const dialogRef = useRef<HTMLElement | null>(null);
+  // Phiên đang hiển thị: giữ id user + trạng thái tải để bỏ qua các sự kiện auth trùng
+  // (Supabase phát lại SIGNED_IN mỗi lần tab được hiện lại — không được làm unmount app).
+  const sessionRef = useRef<{ userId: string; status: 'loading' | 'ready' } | null>(null);
 
   useEffect(() => {
     let active = true;
     async function loadSession(session: { user: { id: string; email?: string } } | null) {
       if (!active) return;
-      if (!session) { setSignedIn(false); setLoaded(true); return; }
+      if (!session) { sessionRef.current = null; setSignedIn(false); setLoaded(true); return; }
+      const userId = session.user.id;
+      if (sessionRef.current?.userId === userId) {
+        // Cùng user (SIGNED_IN lặp lại): đang tải thì để lượt tải đang chạy xong, đã sẵn sàng thì không nạp lại.
+        if (session.user.email) setAuthEmail(session.user.email);
+        return;
+      }
+      sessionRef.current = { userId, status: 'loading' };
       setSignedIn(true); setLoaded(false);
       if (session.user.email) setAuthEmail(session.user.email);
       try {
         const [value, records] = await Promise.all([shoppingRepository.load(), shoppingRepository.loadShoppingRecords()]);
-        if (active) {
+        if (active && sessionRef.current?.userId === userId) {
+          sessionRef.current = { userId, status: 'ready' };
           setData(value); setActiveChecklist(records.activeChecklist); setSnapshots(records.snapshots);
           setAuthError(''); setLoaded(true);
         }
       } catch (error) {
-        if (active) {
+        if (active && sessionRef.current?.userId === userId) {
+          sessionRef.current = null; // cho sự kiện sau thử lại
           const message = saveErrorMessage(error instanceof Error ? error.message : '');
           setAuthError(message); setToast({ message, tone: 'error' }); setLoaded(true);
         }

@@ -35,6 +35,7 @@ Bằng chứng chi tiết: `_legacy/audit-2026-11-12.md` (audit 2026-11-12, read
 | AUR-13 | P2 | Lưu lỗi không rollback UI; message che nguyên nhân | BR-09 | **fixed** (PR #16) | #9 |
 | AUR-14 | P3 | `tsc --noEmit` fail khi chưa `next build` | `07` đã có → workflow ở #5 | fix | #11 |
 | AUR-16 | P2 | `anon` có đủ quyền DML trên cả 10 bảng (default privileges của Supabase); RLS vẫn chặn vì không có policy cho `anon` | `04` §2.4, NFR-02 | **fixed** (PR #20) | — |
+| AUR-18 | P1 | Mỗi `visibilitychange` Supabase phát lại `SIGNED_IN` → `loadSession` chạy lại → `setLoaded(false)` unmount cả app: loading hiện lại, cuộn về 0, nạp lại 10 endpoint REST | CMP-01, NFR-01 | fix | #23 |
 
 ## Ghi chú trạng thái (không phải lỗi code)
 
