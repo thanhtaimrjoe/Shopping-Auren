@@ -40,6 +40,7 @@ Bằng chứng chi tiết: `_legacy/audit-2026-11-12.md` (audit 2026-11-12, read
 | AUR-20 | P2 | Toast mobile neo `bottom: 88px` nên khi ở cuối trang Checklist nó chồng lên "Hoàn tất mua sắm" và "Xóa Checklist" (khoảng 2,6s không bấm được) | NFR-01 | fix | #25 |
 | AUR-21 | P3 | `.category-label` mobile bị `max-width: 90px` + ellipsis nên nhãn dài ("Chăm sóc cá nhân": 101/90px) không đọc được, không có `title` hay cách xem đủ | NFR-01, FR-07 | fix | #26 |
 | AUR-22 | P3 | Không có `theme-color` (thanh trạng thái không mang màu thương hiệu) và `-webkit-tap-highlight-color` còn mặc định UA `rgba(51,181,229,.4)` | NFR-01 | fix | #27 |
+| AUR-23 | P3 | Đổi tab không lưu/khôi phục `scrollY`: cuộn Thư viện rồi sang tab khác quay lại thì bắt đầu từ đầu (đo ở 390×844: 600 → `Checklist` → 0) | NFR-01, CMP-01 | fix | #28 |
 
 ## Ghi chú trạng thái (không phải lỗi code)
 

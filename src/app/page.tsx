@@ -36,6 +36,9 @@ const shoppingRepository = new SupabaseShoppingRepository();
 
 export default function HomePage() {
   const [screen, setScreen] = useState<Screen>('home');
+  // Vị trí cuộn của từng tab, để quay lại tab cũ không bắt người dùng cuộn lại từ đầu.
+  const screenScroll = useRef<Partial<Record<Screen, number>>>({});
+  const pendingScroll = useRef<number | null>(null);
   const [data, setData] = useState<ShoppingData>(blankData);
   const [loaded, setLoaded] = useState(false);
   const [selectedLibrary, setSelectedLibrary] = useState<EntityKind>('meal');
@@ -82,7 +85,7 @@ export default function HomePage() {
     let active = true;
     async function loadSession(session: { user: { id: string; email?: string } } | null) {
       if (!active) return;
-      if (!session) { sessionRef.current = null; setSignedIn(false); setLoaded(true); return; }
+      if (!session) { sessionRef.current = null; screenScroll.current = {}; setSignedIn(false); setLoaded(true); return; }
       const userId = session.user.id;
       if (sessionRef.current?.userId === userId) {
         // Cùng user (SIGNED_IN lặp lại): đang tải thì để lượt tải đang chạy xong, đã sẵn sàng thì không nạp lại.
@@ -90,6 +93,7 @@ export default function HomePage() {
         return;
       }
       sessionRef.current = { userId, status: 'loading' };
+      screenScroll.current = {};
       setSignedIn(true); setLoaded(false);
       if (session.user.email) setAuthEmail(session.user.email);
       try {
@@ -131,6 +135,18 @@ export default function HomePage() {
     });
     return () => { active = false; authListener.subscription.unsubscribe(); };
   }, []);
+  useEffect(() => {
+    if (pendingScroll.current === null) return;
+    window.scrollTo(0, pendingScroll.current);
+    pendingScroll.current = null;
+  }, [screen]);
+  function changeScreen(next: Screen, toTop = false) {
+    if (next === screen) return;
+    screenScroll.current[screen] = window.scrollY;
+    if (toTop) screenScroll.current[next] = 0;
+    pendingScroll.current = screenScroll.current[next] ?? 0;
+    setScreen(next);
+  }
   useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(null), 2600);
@@ -307,7 +323,7 @@ export default function HomePage() {
   }
   const [pendingChecklist, setPendingChecklist] = useState<ChecklistItem[]>([]);
   function confirmChecklist() {
-    updateActiveChecklist(pendingChecklist); setDialog(''); setScreen('checklist');
+    updateActiveChecklist(pendingChecklist); setDialog(''); changeScreen('checklist', true);
     flash(copy['COPY-98'], 'success');
   }
   function toggleOccurrence(id: string) {
@@ -336,7 +352,7 @@ export default function HomePage() {
     if (!activeChecklist) return;
     try {
       const done = await shoppingRepository.completeShopping(dateFrom, dateTo, activeChecklist);
-      setSnapshots((items) => [done, ...items]); setActiveChecklist(null); setDialog(''); setScreen('settings');
+      setSnapshots((items) => [done, ...items]); setActiveChecklist(null); setDialog(''); changeScreen('settings', true);
       flash(copy['COPY-123'], 'success');
     } catch (error) {
       const raw = error instanceof Error ? error.message : '';
@@ -420,7 +436,7 @@ export default function HomePage() {
         return;
       }
       setAuthError('');
-      setScreen('home');
+      changeScreen('home', true);
     }).catch((error: unknown) => setAuthError(authErrorMessage(error instanceof Error ? error.message : '')));
   }
   function switchAuthMode() {
@@ -467,8 +483,8 @@ export default function HomePage() {
     <aside className="sidebar">
       <div className="brand-lockup"><BrandMark /><span><b>SHOPPING AUREN</b><small>home, in good rhythm</small></span></div>
       <p className="sidebar-caption">KHÔNG GIAN CỦA BẠN</p>
-      <nav className="side-nav" aria-label={copy['COPY-28']}>{navItems.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-button ${screen === id ? 'active' : ''}`} onClick={() => setScreen(id)}><Icon size={19} strokeWidth={1.8} /><span>{label}</span>{id === 'checklist' && activeChecklist && <i className="nav-indicator" />}</button>)}</nav>
-      <button className="sidebar-profile" onClick={() => setScreen('settings')}><span className="avatar">{(authEmail[0] ?? 'A').toUpperCase()}</span><span><b>{authEmail || copy['COPY-29']}</b><small>Tài khoản Supabase</small></span><ChevronRight size={18} /></button>
+      <nav className="side-nav" aria-label={copy['COPY-28']}>{navItems.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-button ${screen === id ? 'active' : ''}`} onClick={() => changeScreen(id)}><Icon size={19} strokeWidth={1.8} /><span>{label}</span>{id === 'checklist' && activeChecklist && <i className="nav-indicator" />}</button>)}</nav>
+      <button className="sidebar-profile" onClick={() => changeScreen('settings')}><span className="avatar">{(authEmail[0] ?? 'A').toUpperCase()}</span><span><b>{authEmail || copy['COPY-29']}</b><small>Tài khoản Supabase</small></span><ChevronRight size={18} /></button>
     </aside>
 
     <div className="mobile-top"><BrandMark /><b>SHOPPING AUREN</b></div>
@@ -509,7 +525,7 @@ export default function HomePage() {
         <section className="settings-card history-section"><div className="card-title"><span className="settings-symbol"><Clock3 size={18} /></span><div><b>Lịch sử</b><small>Bản ghi mua sắm đã hoàn tất</small></div><span className="history-count">{snapshots.length}</span></div>{snapshots.length ? <div className="history-list">{snapshots.map((entry) => <article className="history-row" key={entry.id}><Archive size={18} /><div><b>{formatDate(entry.from)} – {formatDate(entry.to)}</b><small>{entry.items.length} mục · {formatTimestamp(entry.createdAt)}</small></div><button className="text-button" onClick={() => { setSnapshot(entry); setConfirmSnapshotDelete(false); setDialog('view-history'); }}>Xem <ArrowRight size={14} /></button></article>)}</div> : <div className="history-empty"><Clock3 size={23} /><b>Chưa có lịch sử</b><p>Bản ghi sẽ xuất hiện tại đây sau khi bạn hoàn tất mua sắm.</p></div>}</section>
       </section>}
     </main>
-    <nav className="mobile-nav" aria-label={copy['COPY-28']}>{navItems.map(({ id, label, icon: Icon }) => <button key={id} className={screen === id ? 'active' : ''} onClick={() => setScreen(id)}><Icon size={20} strokeWidth={1.8} /><span>{label}</span></button>)}</nav>
+    <nav className="mobile-nav" aria-label={copy['COPY-28']}>{navItems.map(({ id, label, icon: Icon }) => <button key={id} className={screen === id ? 'active' : ''} onClick={() => changeScreen(id)}><Icon size={20} strokeWidth={1.8} /><span>{label}</span></button>)}</nav>
 
     {dialog && <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setDialog(''); }}><section className="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabIndex={-1} ref={dialogRef}><header><h2 id="dialog-title">{dialogTitle(dialog, targetDay, formKind, snapshot)}</h2><button className="icon-button" aria-label={copy['COPY-96']} onClick={() => setDialog('')}><X size={18} /></button></header>
       {dialog === 'meal-picker' && <div className="dialog-content"><p className="dialog-note">Chọn món ăn cho {targetDay} · tối đa 3 món.</p><label className="search-field"><Search size={16} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={copy['COPY-43']} /></label><div className="picker-list">{data.meals.filter((meal) => meal.name.toLocaleLowerCase('vi').includes(query.toLocaleLowerCase('vi'))).map((meal) => <button className="picker-row" key={meal.id} onClick={() => addMeal(meal)} disabled={data.plan[targetDay].includes(meal.id) || data.plan[targetDay].length >= 3}><span><b>{meal.name}</b><small>{[meal.ingredientIds.map((id) => data.ingredients.find((ingredient) => ingredient.id === id)?.name).filter(Boolean).join(', '), data.plan[targetDay].includes(meal.id) ? copy['COPY-44'] : ''].filter(Boolean).join(' · ')}</small></span>{meal.ingredientIds.length ? <Plus size={17} /> : <span className="disabled-label">Chưa có nguyên liệu</span>}</button>)}</div><footer><button className="button secondary" onClick={() => setDialog('')}>Đóng</button></footer></div>}
