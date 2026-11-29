@@ -31,6 +31,9 @@ const navItems: { id: Screen; label: string; icon: typeof Home }[] = [
 ];
 const blankPlan = (): Plan => Object.fromEntries(weekdays.map((d) => [d, []])) as unknown as Plan;
 const blankData: ShoppingData = { ingredients: [], meals: [], products: [], plan: blankPlan(), planProductIds: [] };
+// Nội suy {biến} trong COPY theo spec/03-ui-contract.md §5.
+const fillCopy = (text: string, values: { [key: string]: string }): string =>
+  text.replace(/\{([^}]+)\}/g, (placeholder, key: string) => values[key] ?? placeholder);
 const emptyForm: FormState = { name: '', ingredientIds: [], category: categories[0] };
 const shoppingRepository = new SupabaseShoppingRepository();
 
@@ -261,6 +264,17 @@ export default function HomePage() {
     });
   }
   function flash(message: string, tone: Toast['tone'] = 'info') { setToast({ message, tone }); }
+  function ingredientUsage(ingredientId: string) {
+    return data.meals.filter((meal) => meal.ingredientIds.includes(ingredientId)).map((meal) => meal.name);
+  }
+  // Phụ đề row Thư viện. Nguyên liệu đang được món dùng: nhãn COPY-105 + danh sách dọc (BR-04.2).
+  function entitySubtitle(entity: Ingredient | Meal | Product) {
+    if (selectedLibrary === 'meal') return <small>{fillCopy(copy['COPY-104'], { n: String((entity as Meal).ingredientIds.length) })}</small>;
+    if (selectedLibrary === 'product') return <small>{(entity as Product).category}</small>;
+    const usedIn = ingredientUsage(entity.id);
+    if (!usedIn.length) return <small>{copy['COPY-97']}</small>;
+    return <><small>{copy['COPY-105']}</small><ul className="entity-usage">{usedIn.map((name) => <li key={name}>{name}</li>)}</ul></>;
+  }
   function openMealPicker(day: Weekday) { setTargetDay(day); setQuery(''); setDialog('meal-picker'); }
   function openMealPickerFor(day: Weekday) {
     if (data.plan[day].length >= 3) {
@@ -391,7 +405,7 @@ export default function HomePage() {
   function deleteEntity(kind: EntityKind, id: string) {
     if (kind === 'ingredient') {
       const usedBy = data.meals.filter((meal) => meal.ingredientIds.includes(id));
-      if (usedBy.length) { flash(`Không thể xóa. Nguyên liệu đang được dùng trong: ${usedBy.map((meal) => meal.name).join(', ')}.`, 'error'); return; }
+      if (usedBy.length) { flash(fillCopy(copy['COPY-110'], { 'danh sách món': usedBy.map((meal) => meal.name).join(', ') }), 'error'); return; }
       updateData({ ...data, ingredients: data.ingredients.filter((x) => x.id !== id) });
       if (activeChecklist) updateActiveChecklist(activeChecklist.map((item) => item.sourceId === id ? { ...item, sourceId: undefined } : item));
     } else if (kind === 'meal') {
@@ -516,7 +530,7 @@ export default function HomePage() {
       {screen === 'library' && <section className="page-content library-page">
         <div className="library-switch" role="tablist" aria-label={copy['COPY-152']}>{([['meal', copy['COPY-101']], ['ingredient', copy['COPY-97']], ['product', copy['COPY-46']]] as [EntityKind, string][]).map(([kind, label]) => <button key={kind} role="tab" aria-selected={selectedLibrary === kind} className={selectedLibrary === kind ? 'selected' : ''} onClick={() => { setSelectedLibrary(kind); setLibraryQuery(''); }}>{label}<span>{kind === 'meal' ? data.meals.length : kind === 'ingredient' ? data.ingredients.length : data.products.length}</span></button>)}</div>
         <div className="library-toolbar"><label className="search-field"><Search size={16} /><input value={libraryQuery} onChange={(e) => setLibraryQuery(e.target.value)} placeholder={`Tìm ${selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}`} /></label>{selectedLibrary === 'meal' && <label className="select-field library-select-filter"><span>Nguyên liệu</span><select value={libraryIngredientFilter} onChange={(e) => setLibraryIngredientFilter(e.target.value)}><option value="">Tất cả</option>{data.ingredients.map((ingredient) => <option key={ingredient.id} value={ingredient.id}>{ingredient.name}</option>)}</select><ChevronDown size={15} /></label>}{selectedLibrary === 'product' && <label className="select-field library-select-filter"><span>Danh mục</span><select value={libraryCategoryFilter} onChange={(e) => setLibraryCategoryFilter(e.target.value as Category | 'Tất cả')}><option>Tất cả</option>{categories.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown size={15} /></label>}</div>
-        {visibleEntities.length ? <div className="entity-list entity-grid">{visibleEntities.map((entity) => <article className="entity-row" key={entity.id}><div className="entity-copy"><b>{entity.name}</b><small>{selectedLibrary === 'meal' ? `${(entity as Meal).ingredientIds.length} nguyên liệu` : selectedLibrary === 'product' ? (entity as Product).category : (data.meals.filter((meal) => meal.ingredientIds.includes(entity.id)).length ? `Được dùng trong ${data.meals.filter((meal) => meal.ingredientIds.includes(entity.id)).map((meal) => meal.name).join(', ')}` : copy['COPY-97'])}</small></div><div className="entity-actions"><button aria-label={`Sửa ${entity.name}`} onClick={() => openEntity(selectedLibrary, entity as Ingredient | Meal | Product)}><Pencil size={16} /></button><button aria-label={`Xóa ${entity.name}`} onClick={() => { setPendingDelete({ kind: selectedLibrary, id: entity.id }); setDialog('delete-entity'); }}><Trash2 size={16} /></button></div></article>)}</div> : libraryQuery || (selectedLibrary === 'product' && libraryCategoryFilter !== 'Tất cả') || (selectedLibrary === 'meal' && libraryIngredientFilter) ? <div className="entity-list entity-grid"><div className="empty-list">Không có kết quả phù hợp.</div></div> : <div className="empty-card"><Library size={28} /><button className="button primary" onClick={() => openEntity(selectedLibrary)}><Plus size={16} /> Thêm {selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}</button></div>}
+        {visibleEntities.length ? <div className="entity-list entity-grid">{visibleEntities.map((entity) => <article className="entity-row" key={entity.id}><div className="entity-copy"><b>{entity.name}</b>{entitySubtitle(entity as Ingredient | Meal | Product)}</div><div className="entity-actions"><button aria-label={`Sửa ${entity.name}`} onClick={() => openEntity(selectedLibrary, entity as Ingredient | Meal | Product)}><Pencil size={16} /></button><button aria-label={`Xóa ${entity.name}`} onClick={() => { setPendingDelete({ kind: selectedLibrary, id: entity.id }); setDialog('delete-entity'); }}><Trash2 size={16} /></button></div></article>)}</div> : libraryQuery || (selectedLibrary === 'product' && libraryCategoryFilter !== 'Tất cả') || (selectedLibrary === 'meal' && libraryIngredientFilter) ? <div className="entity-list entity-grid"><div className="empty-list">Không có kết quả phù hợp.</div></div> : <div className="empty-card"><Library size={28} /><button className="button primary" onClick={() => openEntity(selectedLibrary)}><Plus size={16} /> Thêm {selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}</button></div>}
         <button className="library-add-fab" aria-label={`Thêm ${selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}`} title={`Thêm ${selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}`} onClick={() => openEntity(selectedLibrary)}><Plus size={23} /></button>
       </section>}
 

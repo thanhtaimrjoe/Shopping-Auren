@@ -236,3 +236,18 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Hệ quả:** `09-process.md` §2 được sửa đúng một dòng bảng + một đoạn giải thích. Các luồng cũ không đổi; issue #37 chuyển từ Cao xuống Nhỏ, bỏ G2, G3, G7.
 - **decided_by:** AI-delegated (PO Yano chọn hướng này ngày 2026-11-29 khi hỏi lại vì sao một lần nâng bản vá phải qua đủ cổng).
 - **Kiểm chứng:** `npm run spec:lint` PASS sau khi sửa `09-process.md`; issue #37 là trường hợp áp dụng đầu tiên.
+
+## DEC-050 — Phụ đề row nguyên liệu: nhãn + danh sách món dọc thay cho câu nội suy
+
+- **Bối cảnh:** `COPY-105` là câu nội suy `Được dùng trong {danh sách món}`, các tên món nối bằng `, ` trong một dòng `<small>` bị `text-overflow: ellipsis` cắt cụt. Nguyên liệu như "Thịt heo" được 7 món tham chiếu nên người dùng không đọc được danh sách đầy đủ — trái với `BR-04.2` (hiện **đầy đủ danh sách món liên quan**). Ngày 2026-11-29 PO Yano yêu cầu đổi cách hiển thị, kèm mẫu: nhãn `Được dùng trong món:` rồi danh sách món dạng gạch đầu dòng, mỗi món một dòng.
+- **Quyết định:**
+  1. `COPY-105` đổi thành nhãn tĩnh `Được dùng trong món:` — không còn tham số nội suy.
+  2. Danh sách món là **dữ liệu**, render bằng `<ul className="entity-usage">` + một `<li>` mỗi món, ngay dưới nhãn trong ô phụ đề row (không phải chuỗi UI mới nên không cần COPY ID mới).
+  3. `COPY-110` (toast chặn xoá) **giữ nguyên** câu nội suy `{danh sách món}` — danh sách nối `, ` vẫn đúng ở ngữ cảnh đó.
+  4. Row món dùng `COPY-104` `{n} nguyên liệu` thay cho template hardcode (sửa vi phạm sẵn có: chuỗi UI nằm ngoài bảng COPY).
+- **Lý do:** Ở dạng danh sách dọc, mỗi món xuống dòng riêng nên `BR-04.2` được đáp ứng mà không cần bỏ ellipsis toàn cục cho `.entity-copy b`. Giữ nhãn là COPY giúp chuỗi UI vẫn tập trung một chỗ; phần thay đổi theo dữ liệu ở ngoài bảng.
+- **Hệ quả:** `spec/03-ui-contract.md` dòng `COPY-105` đổi nội dung + ghi chú; `src/app/page.tsx` thêm `entitySubtitle()` và `ingredientUsage()` trả `string[]`; `src/app/globals.css` thêm `.entity-usage`; `src/lib/copy.ts` sinh lại từ bảng. Chiều cao row tăng khi nguyên liệu có nhiều món (row đã có `min-height`, không cắt nội dung).
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
+- **decided_by:** AI-delegated (PO Yano chốt cách hiển thị ngày 2026-11-29).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs`, kèm output kiểm tra trên app ở Thư viện → Nguyên liệu.

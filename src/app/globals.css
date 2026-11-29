@@ -187,6 +187,8 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .entity-copy b, .entity-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .entity-copy b { font-size: 13px; }
 .entity-copy small { margin-top: 3px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.entity-usage { margin: 4px 0 0; padding-left: 17px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.entity-usage li { overflow-wrap: anywhere; }
 .entity-actions { display: flex; gap: 2px; }
 .empty-list { padding: 22px 12px; color: var(--muted); font-size: 13px; text-align: center; }
 
@@ -422,6 +424,7 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .entity-mark { width: 42px; height: 42px; }
   .entity-copy b { font-size: 15px; }
   .entity-copy small { margin-top: 4px; font-size: 13px; }
+  .entity-usage { margin-top: 5px; font-size: 13px; }
   .empty-list { font-size: 14px; }
   .settings-page { gap: 12px; }
   .settings-card { padding: 15px; }

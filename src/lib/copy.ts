@@ -107,7 +107,7 @@ export const copy = {
   'COPY-102': 'Tìm {món ăn\\|nguyên liệu\\|sản phẩm}',
   'COPY-103': 'Thêm {món ăn\\|nguyên liệu\\|sản phẩm}',
   'COPY-104': '{n} nguyên liệu',
-  'COPY-105': 'Được dùng trong {danh sách món}',
+  'COPY-105': 'Được dùng trong món:',
   'COPY-106': 'Tên',
   'COPY-107': 'Tìm nguyên liệu',
   'COPY-108': 'Tên không được để trống.',
