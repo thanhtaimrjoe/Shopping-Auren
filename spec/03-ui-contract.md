@@ -115,7 +115,7 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 **Inputs:** tập Nguyên liệu / Món ăn / Sản phẩm của tài khoản; tab nội bộ; từ khoá; bộ lọc danh mục (Sản phẩm) hoặc bộ lọc nguyên liệu (Món ăn).
 **Actions:** đổi loại; tìm; lọc; mở form sửa; mở xác nhận xoá; mở form tạo.
 **Variants:** row Nguyên liệu (kèm danh sách món đang dùng, `COPY-105`); row Món ăn (kèm danh sách thành phần, `COPY-104`); row Sản phẩm (kèm danh mục).
-**States:** có dữ liệu; có filter/từ khoá nhưng 0 kết quả (`COPY-60`); thư viện rỗng — icon + tiêu đề `COPY-153` + câu dẫn `COPY-154…156` theo tab + nút tạo `COPY-103`; row đang chờ xoá.
+**States:** có dữ liệu; có filter/từ khoá nhưng 0 kết quả (`COPY-60`, nút nổi thêm vẫn hiện); thư viện rỗng — icon + tiêu đề `COPY-153` + câu dẫn `COPY-154…156` theo tab + nút tạo `COPY-103` (nút nổi `.library-add-fab` **ẩn** vì nút trong card đã đủ, `DEC-053`); row đang chờ xoá.
 **Refs:** FR-02–FR-04, BR-02–BR-04, BR-10.
 
 ### CMP-04 — Entity form

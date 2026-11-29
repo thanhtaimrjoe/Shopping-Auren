@@ -281,3 +281,17 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
 - **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29).
 - **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs` PASS, kèm ảnh/output kiểm tra trên app ở cả ba tab Thư viện khi thư viện trống.
+
+## DEC-053 — Thư viện rỗng: ẩn nút nổi thêm để không trùng nút trong empty state
+
+- **Bối cảnh:** Từ `DEC-052`, empty state ba tab Thư viện có nút tạo `COPY-103` trong card. Nút nổi `.library-add-fab` vẫn render vô điều kiện (`src/app/page.tsx:557`) nên màn thư viện trống có hai nút "+ Thêm …" cùng chức năng. Ngày 2026-11-29 PO Yano yêu cầu ẩn nút nổi khi không có dữ liệu.
+- **Quyết định:**
+  1. `.library-add-fab` chỉ hiện khi **tab đang mở có ít nhất một mục** (đếm trên dữ liệu gốc của tab: `data.meals` / `data.ingredients` / `data.products`), không dựa trên `visibleEntities`.
+  2. Trạng thái 0 kết quả do tìm/lọc (`COPY-60`) vẫn **hiện** FAB — dữ liệu có nhưng bị lọc, người dùng vẫn cần lối thêm mục mới; FAB không trùng nút nào ở trạng thái này.
+  3. Thư viện rỗng thì chỉ còn nút tạo trong card (`.empty-card`), FAB không render (không dùng CSS ẩn) để không còn phần tử focus ẩn khỏi trình đọc màn hình.
+- **Lý do:** Hai nút cùng nhãn, cùng hành động trên một màn là dư thừa và gây bối rối; empty state đã có lời dẫn + nút tạo nên FAB không thêm giá trị. Đếm theo dữ liệu gốc giữ được FAB ở nhánh lọc — nơi empty state không xuất hiện.
+- **Hệ quả:** `src/app/page.tsx` thêm biến `libraryHasEntities` và bọc nút nổi trong điều kiện; `spec/03-ui-contract.md` `CMP-03` `States` ghi rõ FAB ẩn khi rỗng. Không đổi COPY, không đổi `src/lib/copy.ts`, không đổi CSS.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
+- **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs`, kèm output kiểm tra trên app: ba tab Thư viện khi rỗng (không còn FAB) và trạng thái lọc 0 kết quả (FAB còn).
