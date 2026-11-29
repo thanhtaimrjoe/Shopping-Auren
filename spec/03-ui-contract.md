@@ -3,7 +3,7 @@ id: spec-ui
 status: draft
 owner: Yano
 decided_by: AI-delegated
-updated: 2026-11-12
+updated: 2026-11-29
 supersedes: []
 sources: [Screen Specification (Notion, PO-approved 2026-10-30), Component Specification (Notion, PO-approved 2026-10-30), SRS §11, DEC-030, DEC-044, src/app/page.tsx, src/lib/supabase/messages.ts]
 ---
@@ -114,8 +114,8 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 ### CMP-03 — Library list & entity row
 **Inputs:** tập Nguyên liệu / Món ăn / Sản phẩm của tài khoản; tab nội bộ; từ khoá; bộ lọc danh mục (Sản phẩm) hoặc bộ lọc nguyên liệu (Món ăn).
 **Actions:** đổi loại; tìm; lọc; mở form sửa; mở xác nhận xoá; mở form tạo.
-**Variants:** row Nguyên liệu (kèm “được dùng trong …”); row Món ăn (kèm số nguyên liệu); row Sản phẩm (kèm danh mục).
-**States:** có dữ liệu; có filter/từ khoá nhưng 0 kết quả; thư viện rỗng (chỉ nút tạo); row đang chờ xoá.
+**Variants:** row Nguyên liệu (kèm danh sách món đang dùng, `COPY-105`); row Món ăn (kèm danh sách thành phần, `COPY-104`); row Sản phẩm (kèm danh mục).
+**States:** có dữ liệu; có filter/từ khoá nhưng 0 kết quả (`COPY-60`); thư viện rỗng — icon + tiêu đề `COPY-153` + câu dẫn `COPY-154…156` theo tab + nút tạo `COPY-103`; row đang chờ xoá.
 **Refs:** FR-02–FR-04, BR-02–BR-04, BR-10.
 
 ### CMP-04 — Entity form
@@ -217,7 +217,7 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 ### CMP-20 — Validation / empty / blocking feedback
 **Inputs:** kết quả kiểm tra ở client, lỗi Supabase đã map sang tiếng Việt (`messages.ts`), trạng thái rỗng của danh sách.
 **Actions:** không có (chỉ hiển thị). Toast đóng sau 2,6 s; toast lỗi mang `role="alert"`.
-**Known cases:** tên rỗng/trùng; chặn xoá; món chưa có nguyên liệu; ngày đủ 3 món; món trùng trong ngày; kế hoạch rỗng; sai khoảng ngày; 0 kết quả tìm/lọc; thư viện rỗng; lỗi phiên/lưu.
+**Known cases:** tên rỗng/trùng; chặn xoá; món chưa có nguyên liệu; ngày đủ 3 món; món trùng trong ngày; kế hoạch rỗng; sai khoảng ngày; 0 kết quả tìm/lọc (`COPY-60`); thư viện rỗng — tiêu đề `COPY-153` + câu dẫn `COPY-154…156` theo tab (`DEC-052`); lỗi phiên/lưu.
 **Refs:** FR-01–FR-09, BR-02–BR-12. Chỉ dùng câu trong §5, không tự sinh câu mới.
 
 ---
@@ -229,7 +229,7 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 - **Một chuỗi = một ID.** Chuỗi trùng nhau ở nhiều chỗ dùng chung một ID; cột “Nơi dùng” liệt kê mọi chỗ.
 - `COPY-01…07` là ID đã dùng ở tài liệu/PR trước — **giữ nguyên**, không đánh số lại. Từ `COPY-08` trở đi, ID tăng theo thứ tự chuỗi xuất hiện trong luồng màn hình SC-01 → SC-08, dialogs nằm trong mục của màn hình chứa nó.
 - Nguồn duy nhất để sinh `src/lib/copy.ts`. Sai một ký tự = sai spec.
-- Ngoại lệ có ghi chú: `COPY-151`, `COPY-152` được cấp sau khi rà soát lại toàn bộ `page.tsx` (§5.10).
+- Ngoại lệ có ghi chú: `COPY-151`, `COPY-152` được cấp sau khi rà soát lại toàn bộ `page.tsx` (§5.10); `COPY-153…156` cấp sau cho empty state Thư viện (§5.6, `DEC-052`).
 - Biến nội suy ghi tên đọc được; tên biến trong code: `{ngày}`=`day`, `{tên}`/`{tên món}`/`{tên sản phẩm}`=`name`/`meal.name`/`product.name`, `{n}`=độ dài tập, `{đã tick}`/`{tổng}`=`checkedCount`/`itemCount`, `{lỗi}`=kết quả `saveErrorMessage()`/`authErrorMessage()`, `{danh sách món}`=các tên nối bằng `, `, `{thời điểm tạo}`=timestamp đã format.
 - Chuỗi thuần ASCII không cấp `COPY`: tên thương hiệu `SHOPPING AUREN`, tagline `home, in good rhythm`, nhãn `Email`, placeholder `ban@example.com`.
 - Nhãn sinh từ dữ liệu (7 ngày `Thứ Hai…Chủ Nhật`, 7 danh mục sản phẩm) thuộc `02` §4 / FR-05, không cấp ID `COPY`.
@@ -380,6 +380,10 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 | COPY-115 | Thao tác này không thể hoàn tác. | cảnh báo dialog xoá entity (`:502`) | |
 | COPY-116 | Xóa | nút xác nhận dialog xoá entity (`:502`) | |
 | COPY-117 | Không lưu được lên Supabase: {lỗi} | toast khi lưu thư viện/kế hoạch thất bại (`:194`) | `{lỗi}` đến từ §5.7 |
+| COPY-153 | Thư viện chưa có {món ăn\|nguyên liệu\|sản phẩm} | tiêu đề empty state của Thư viện, đổi theo tab (`page.tsx:543`) | một khuôn, 3 biến thể — DEC-052 |
+| COPY-154 | Thêm món ăn và gán nguyên liệu để đưa vào kế hoạch tuần. | câu dẫn empty state tab Món ăn (`page.tsx:543`) | DEC-052 |
+| COPY-155 | Thêm nguyên liệu để gán vào các món ăn. | câu dẫn empty state tab Nguyên liệu (`page.tsx:543`) | DEC-052 |
+| COPY-156 | Thêm sản phẩm để chọn vào kế hoạch tuần. | câu dẫn empty state tab Sản phẩm (`page.tsx:543`) | DEC-052 |
 
 ### 5.7 SC-07 — Hoàn tất mua sắm
 
@@ -466,3 +470,4 @@ Ghi lại để PO hoặc issue sau xử lý; **không** tự đổi hành vi.
 4. **5 hay 7 danh mục.** Screen/Component Specification ghi 5; code và `02` §4 có 7 (`DEC-040`). `02` là nhà của danh mục — doc này chỉ tham chiếu.
 5. ~~**`COPY-137…150`** chưa được PO duyệt.~~ **Đã duyệt 2026-11-12 (DEC-045).**
 6. **Toast 2,6 s** là hằng số hiện thực (`page.tsx:122`), chưa phải yêu cầu; nếu PO muốn khác thì thành yêu cầu mới.
+7. **Chuỗi UI hardcode sẵn có nhưng đã có COPY ID** — chưa sửa, ghi nhận theo `DEC-052` để issue sau thay dần: `page.tsx:553` (`COPY-58` “Tất cả” ×2, `COPY-59` “Danh mục”, `COPY-97` “Nguyên liệu”, placeholder tìm kiếm `COPY-102`), `page.tsx:554` (`COPY-60`), `page.tsx:227` (`COPY-117`). Vi phạm quy ước “thêm chuỗi UI mới ngoài bảng `COPY-xx`” có từ trước, không phải do `DEC-052`.

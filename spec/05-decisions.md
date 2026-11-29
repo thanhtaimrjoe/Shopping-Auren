@@ -266,3 +266,18 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
 - **decided_by:** AI-delegated (PO Yano chốt cách hiển thị ngày 2026-11-29).
 - **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs`, kèm output kiểm tra trên app ở Thư viện → Món ăn.
+
+## DEC-052 — Empty state Thư viện có tiêu đề + câu dẫn theo tab, không chỉ một nút
+
+- **Bối cảnh:** Khi thư viện chưa có dữ liệu, cả ba tab (Món ăn / Nguyên liệu / Sản phẩm) chỉ hiện icon Thư viện và nút tạo (`COPY-103`), không có chữ nào nói thư viện đang trống hay cần làm gì. `CMP-03` trước đây ghi đúng trạng thái đó ("thư viện rỗng (chỉ nút tạo)"), tức spec đã hợp thức hoá một empty state không lời — trong khi empty state của Checklist (`:547`) và Lịch sử (`:560`) đều có icon → tiêu đề → câu dẫn. Ngày 2026-11-29 PO Yano báo lỗi này và yêu cầu làm tương tự cho cả ba tab.
+- **Quyết định:**
+  1. `COPY-153` `Thư viện chưa có {món ăn|nguyên liệu|sản phẩm}` là **một khuôn, ba biến thể** (cùng cách viết `COPY-102`/`COPY-103`); nhãn thay thế lấy từ nhãn tab (`COPY-101`, `COPY-97`, `COPY-46`) để không lặp chuỗi.
+  2. Câu dẫn riêng từng tab: `COPY-154` (món ăn), `COPY-155` (nguyên liệu), `COPY-156` (sản phẩm) — mỗi tab nói rõ thêm gì và để làm gì.
+  3. Empty state render theo đúng khuôn đã có: icon → `<h2>` (`COPY-153`) → `<p>` (`COPY-154…156`) → nút tạo (`COPY-103`); nút tạo nổi `.library-add-fab` (`aria-label`/`title`) và nút trong card dùng chung một chuỗi `COPY-103`.
+  4. Nhánh "0 kết quả do tìm/lọc" (`COPY-60`) **không đổi** — đó là trạng thái khác, đã có lời.
+- **Lý do:** Empty state thiếu lời khiến người dùng mới không biết thư viện trống là bình thường hay lỗi, và không biết bấm nút tạo ra để làm gì. Dùng một khuôn 3 biến thể + câu dẫn riêng giữ được sự khác nhau về ý nghĩa giữa ba loại dữ liệu mà không nhân bản chuỗi.
+- **Hệ quả:** `spec/03-ui-contract.md` thêm `COPY-153…156` ở §5.6, sửa `CMP-03` `Variants`/`States`, ghi ngoại lệ ở §5; `src/app/page.tsx` thêm helper `libraryEmpty(kind)`; `src/lib/copy.ts` sinh lại từ bảng (156 chuỗi); `scripts/gen-copy.mjs` hiểu `\|` trong bảng markdown là dấu `|` thật, nhờ vậy `COPY-102`/`103` dùng được với `fillCopy`. `src/app/globals.css` không đổi (`.empty-card` đã style `h2`/`p`). Các chuỗi UI hardcode sẵn có cùng màn (COPY-58/59/60/97 ở `:553`, COPY-117 ở `:227`) **không** sửa trong lần này, ghi ở §7 của `03-ui-contract.md`.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
+- **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs` PASS, kèm ảnh/output kiểm tra trên app ở cả ba tab Thư viện khi thư viện trống.

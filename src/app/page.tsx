@@ -36,6 +36,18 @@ const fillCopy = (text: string, values: { [key: string]: string }): string =>
   text.replace(/\{([^}]+)\}/g, (placeholder, key: string) => values[key] ?? placeholder);
 const emptyForm: FormState = { name: '', ingredientIds: [], category: categories[0] };
 const shoppingRepository = new SupabaseShoppingRepository();
+// Empty state Thư viện (DEC-052): tiêu đề COPY-153 và nút tạo COPY-103 dùng chung một khuôn 3 biến thể,
+// câu dẫn riêng từng tab (COPY-154…156). Nhãn thay thế lấy từ nhãn tab để không lặp chuỗi.
+const libraryEmpty = (kind: EntityKind) => {
+  // Nhãn tab viết hoa đầu câu; biến thể trong COPY-103/COPY-153 viết thường nên hạ chữ đầu khi nội suy.
+  const label = copy[kind === 'meal' ? 'COPY-101' : kind === 'ingredient' ? 'COPY-97' : 'COPY-46'];
+  const noun = label.charAt(0).toLowerCase() + label.slice(1);
+  return {
+    title: fillCopy(copy['COPY-153'], { 'món ăn|nguyên liệu|sản phẩm': noun }),
+    hint: copy[kind === 'meal' ? 'COPY-154' : kind === 'ingredient' ? 'COPY-155' : 'COPY-156'],
+    add: fillCopy(copy['COPY-103'], { 'món ăn|nguyên liệu|sản phẩm': noun }),
+  };
+};
 
 export default function HomePage() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -215,6 +227,7 @@ export default function HomePage() {
     const source = selectedLibrary === 'meal' ? data.meals : selectedLibrary === 'ingredient' ? data.ingredients : data.products;
     return source.filter((entity) => entity.name.toLocaleLowerCase('vi').includes(libraryQuery.toLocaleLowerCase('vi')) && (selectedLibrary !== 'product' || libraryCategoryFilter === 'Tất cả' || (entity as Product).category === libraryCategoryFilter) && (selectedLibrary !== 'meal' || !libraryIngredientFilter || (entity as Meal).ingredientIds.includes(libraryIngredientFilter)));
   }, [data, selectedLibrary, libraryQuery, libraryCategoryFilter, libraryIngredientFilter]);
+  const emptyLibraryCopy = libraryEmpty(selectedLibrary);
 
   function updateData(next: ShoppingData) {
     const previous = data;
@@ -540,8 +553,8 @@ export default function HomePage() {
       {screen === 'library' && <section className="page-content library-page">
         <div className="library-switch" role="tablist" aria-label={copy['COPY-152']}>{([['meal', copy['COPY-101']], ['ingredient', copy['COPY-97']], ['product', copy['COPY-46']]] as [EntityKind, string][]).map(([kind, label]) => <button key={kind} role="tab" aria-selected={selectedLibrary === kind} className={selectedLibrary === kind ? 'selected' : ''} onClick={() => { setSelectedLibrary(kind); setLibraryQuery(''); }}>{label}<span>{kind === 'meal' ? data.meals.length : kind === 'ingredient' ? data.ingredients.length : data.products.length}</span></button>)}</div>
         <div className="library-toolbar"><label className="search-field"><Search size={16} /><input value={libraryQuery} onChange={(e) => setLibraryQuery(e.target.value)} placeholder={`Tìm ${selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}`} /></label>{selectedLibrary === 'meal' && <label className="select-field library-select-filter"><span>Nguyên liệu</span><select value={libraryIngredientFilter} onChange={(e) => setLibraryIngredientFilter(e.target.value)}><option value="">Tất cả</option>{data.ingredients.map((ingredient) => <option key={ingredient.id} value={ingredient.id}>{ingredient.name}</option>)}</select><ChevronDown size={15} /></label>}{selectedLibrary === 'product' && <label className="select-field library-select-filter"><span>Danh mục</span><select value={libraryCategoryFilter} onChange={(e) => setLibraryCategoryFilter(e.target.value as Category | 'Tất cả')}><option>Tất cả</option>{categories.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown size={15} /></label>}</div>
-        {visibleEntities.length ? <div className="entity-list entity-grid">{visibleEntities.map((entity) => <article className="entity-row" key={entity.id}><div className="entity-copy"><b>{entity.name}</b>{entitySubtitle(entity as Ingredient | Meal | Product)}</div><div className="entity-actions"><button aria-label={`Sửa ${entity.name}`} onClick={() => openEntity(selectedLibrary, entity as Ingredient | Meal | Product)}><Pencil size={16} /></button><button aria-label={`Xóa ${entity.name}`} onClick={() => { setPendingDelete({ kind: selectedLibrary, id: entity.id }); setDialog('delete-entity'); }}><Trash2 size={16} /></button></div></article>)}</div> : libraryQuery || (selectedLibrary === 'product' && libraryCategoryFilter !== 'Tất cả') || (selectedLibrary === 'meal' && libraryIngredientFilter) ? <div className="entity-list entity-grid"><div className="empty-list">Không có kết quả phù hợp.</div></div> : <div className="empty-card"><Library size={28} /><button className="button primary" onClick={() => openEntity(selectedLibrary)}><Plus size={16} /> Thêm {selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}</button></div>}
-        <button className="library-add-fab" aria-label={`Thêm ${selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}`} title={`Thêm ${selectedLibrary === 'meal' ? 'món ăn' : selectedLibrary === 'ingredient' ? 'nguyên liệu' : 'sản phẩm'}`} onClick={() => openEntity(selectedLibrary)}><Plus size={23} /></button>
+        {visibleEntities.length ? <div className="entity-list entity-grid">{visibleEntities.map((entity) => <article className="entity-row" key={entity.id}><div className="entity-copy"><b>{entity.name}</b>{entitySubtitle(entity as Ingredient | Meal | Product)}</div><div className="entity-actions"><button aria-label={`Sửa ${entity.name}`} onClick={() => openEntity(selectedLibrary, entity as Ingredient | Meal | Product)}><Pencil size={16} /></button><button aria-label={`Xóa ${entity.name}`} onClick={() => { setPendingDelete({ kind: selectedLibrary, id: entity.id }); setDialog('delete-entity'); }}><Trash2 size={16} /></button></div></article>)}</div> : libraryQuery || (selectedLibrary === 'product' && libraryCategoryFilter !== 'Tất cả') || (selectedLibrary === 'meal' && libraryIngredientFilter) ? <div className="entity-list entity-grid"><div className="empty-list">Không có kết quả phù hợp.</div></div> : <div className="empty-card"><Library size={28} /><h2>{emptyLibraryCopy.title}</h2><p>{emptyLibraryCopy.hint}</p><button className="button primary" onClick={() => openEntity(selectedLibrary)}><Plus size={16} /> {emptyLibraryCopy.add}</button></div>}
+        <button className="library-add-fab" aria-label={emptyLibraryCopy.add} title={emptyLibraryCopy.add} onClick={() => openEntity(selectedLibrary)}><Plus size={23} /></button>
       </section>}
 
       {screen === 'settings' && <section className="page-content settings-page">

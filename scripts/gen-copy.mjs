@@ -17,7 +17,8 @@ for (const r of rows) {
   ids.add(r.id);
 }
 
-const esc = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+// `\|` trong bảng markdown là cách viết dấu | thật (COPY-102/103/153), không phải ký tự \ ở runtime.
+const esc = (s) => s.replace(/\\\|/g, '|').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 const body = rows
   .map((r) => `  '${r.id}': '${esc(r.text)}',`)
   .join('\n');
