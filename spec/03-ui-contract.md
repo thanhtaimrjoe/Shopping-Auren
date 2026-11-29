@@ -74,7 +74,7 @@ Giữ nguyên ID từ Component Specification.
 |---|---|---|---|---|
 | CMP-01 | App shell & primary navigation | SC-01–SC-08 | Khung, 4 tab, chắn khu vực nội bộ | `app-shell`, `sidebar`, `mobile-nav`, `topbar` |
 | CMP-02 | Authentication form | SC-01 | Đăng ký/đăng nhập/đăng xuất | `auth-screen`, `auth-card` |
-| CMP-03 | Library list & entity row | SC-02–SC-04 | Liệt kê theo loại, chọn để sửa/xoá | `library-switch`, `entity-list` |
+| CMP-03 | Library list & entity row | SC-02–SC-04 | Một trục dọc theo loại, card một cột, chọn để sửa/xoá | `library-page`, `library-switch`, `entity-grid` |
 | CMP-04 | Entity form | SC-02–SC-04 | Tạo/sửa Nguyên liệu, Món ăn, Sản phẩm | dialog `entity` |
 | CMP-05 | Ingredient multi-select | SC-03 | Chọn nguyên liệu cho món, có tìm kiếm | `fieldset.ingredient-select` |
 | CMP-06 | Product Category selector | SC-04, SC-05, SC-06 | Chọn/lọc một danh mục cố định | `select` trong dialog `entity`, `product-picker`; filter ở Thư viện |
@@ -113,11 +113,14 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 **Refs:** FR-01, UC-01, BR-01, NFR-02.
 
 ### CMP-03 — Library list & entity row
+**Bố cục (một trục dọc, `DEC-055`):** hàng tiêu đề `COPY-33` + phụ đề ba loại (`COPY-101` · `COPY-97` · `COPY-46`, căn trái) → dải tab loại (`COPY-101`/`COPY-97`/`COPY-46` kèm số lượng) → thanh công cụ **một hàng**: ô tìm (`COPY-102`, co giãn) + bộ lọc danh mục/nguyên liệu (rộng cố định) → danh sách **một cột**. Mọi khối trên cùng một trục rộng `min(780px, 100%)`; danh sách **không** chia hai cột ở màn rộng (khác quy tắc `.entity-list` chung).
+**Row (`.entity-row`):** một card viền 1px, bo 14px, nền giấy; tên entity đậm + ô phụ đề, cụm sửa/xoá căn phải cùng hàng; chiều cao tối thiểu 74px, cao hơn khi phụ đề nhiều dòng.
 **Inputs:** tập Nguyên liệu / Món ăn / Sản phẩm của tài khoản; tab nội bộ; từ khoá; bộ lọc danh mục (Sản phẩm) hoặc bộ lọc nguyên liệu (Món ăn).
 **Actions:** đổi loại; tìm; lọc; mở form sửa; mở xác nhận xoá; mở form tạo.
 **Variants:** row Nguyên liệu (kèm danh sách món đang dùng, `COPY-105`); row Món ăn (kèm danh sách thành phần, `COPY-104`); row Sản phẩm (kèm danh mục).
 **States:** có dữ liệu; có filter/từ khoá nhưng 0 kết quả (`COPY-60`, nút nổi thêm vẫn hiện); thư viện rỗng — icon + tiêu đề `COPY-153` + câu dẫn `COPY-154…156` theo tab + nút tạo `COPY-103` (nút nổi `.library-add-fab` **ẩn** vì nút trong card đã đủ, `DEC-053`); row đang chờ xoá.
-**Refs:** FR-02–FR-04, BR-02–BR-04, BR-10.
+**Nền tảng hẹp (≤ 800px):** thanh công cụ xếp dọc — ô tìm và bộ lọc mỗi cái một hàng, cùng rộng bằng trục; dải tab và card rỗng cũng rộng hết trục.
+**Refs:** FR-02–FR-04, BR-02–BR-04, BR-10, DEC-055.
 
 ### CMP-04 — Entity form
 **Inputs:** tên; với Món ăn: tập nguyên liệu; với Sản phẩm: một danh mục; entity đang sửa (nếu có).

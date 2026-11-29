@@ -310,3 +310,18 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`, `G3` chốt phương án A.
 - **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29 và chọn phương án A).
 - **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit` (exit 0), `npm run lint` (exit 0), `node scripts/spec-lint.mjs` PASS (314 ID), `npm run build` hai lượt (exit 0), kèm output kiểm tra trên app ở 1440×900 và 420×671.
+
+## DEC-055 — Thư viện: một trục dọc có tiêu đề, thanh công cụ một hàng, card entity một cột
+
+- **Bối cảnh:** `CMP-03` trước đây để tiêu đề trang chỉ có `h1` không phụ đề, dải tab loại nằm rời, thanh công cụ dùng `display: grid` nên ô tìm chiếm trọn một hàng và bộ lọc rơi xuống hàng dưới (toolbar cao 105px), danh sách `.entity-list` được luật chung chia **hai cột** từ 1181px trở lên, mỗi `.entity-row` là hàng phẳng không viền nằm rời rạc. Ngày 2026-11-29, tiếp nối yêu cầu "cải tiến UI về cách bố trí component" (Trang Chủ đã xong ở `DEC-054`), PO Yano chọn tab Thư viện và ở câu hỏi G3 chọn phương án **A — "Một trục dọc có tiêu đề"** (phương án B — bảng có cột phụ bộ lọc — bị loại).
+- **Quyết định:**
+  1. Màn Thư viện đọc theo **một trục dọc** rộng `min(780px, 100%)` (biến `--library-column`), thứ tự cố định: hàng tiêu đề (`COPY-33` + phụ đề `COPY-101 · COPY-97 · COPY-46`) → dải tab loại kèm số lượng → thanh công cụ → danh sách → empty state. Không thêm cột phụ, không thêm vùng tổng quan.
+  2. **Thanh công cụ một hàng** trên màn rộng: ô tìm `flex: 1 1 260px` co giãn, bộ lọc danh mục/nguyên liệu `flex: 0 0 220px`; bỏ `display: grid` cũ.
+  3. **Danh sách một cột ở mọi bề rộng.** Luật hai cột `.entity-list` trong `@media (min-width: 1181px)` **không** áp cho Thư viện; mỗi `.entity-row` thành **card**: viền 1px `--border`, bo 14px, nền `--paper`, đệm 12/14/12/16px, tối thiểu 74px, khoảng cách 10px. Cụm sửa/xoá vẫn căn phải trong cùng hàng.
+  4. **Màn hẹp (≤ 800px):** thanh công cụ chuyển `flex-direction: column`, ô tìm và bộ lọc mỗi cái một hàng rộng hết trục; dải tab và card rỗng giữ nguyên độ rộng trục.
+- **Lý do:** Thanh công cụ hai hàng cắt trang làm đôi và làm ô tìm ngắn hơn bộ lọc một cách vô cớ; danh sách hai cột khiến row nhiều dòng (thành phần món, món dùng nguyên liệu) bị so le và khó quét mắt. Một trục hẹp 780px với card viền cho một thứ tự đọc thẳng đứng, mỗi entity là một khối đóng, và giữ đúng nhịp với Trang Chủ sau `DEC-054`.
+- **Hệ quả:** `src/app/globals.css` thêm khối `.library-page` (biến `--library-column`, `.page-heading`, `.library-toolbar`, `.entity-grid`, `.entity-row` card, `.empty-card`) và ba luật trong `@media (max-width: 800px)`; `src/app/page.tsx` vùng Thư viện thêm hàng tiêu đề có phụ đề (`:560-563`), phần còn lại giữ nguyên markup. `spec/03-ui-contract.md` viết lại `CMP-03` (thêm "Bố cục", "Row", "Nền tảng hẹp", `Refs` thêm `DEC-055`) và dòng bảng `CMP-03`. **Không** thêm chuỗi UI mới — mọi câu chữ là `COPY-33`, `COPY-46`, `COPY-97`, `COPY-101`; `src/lib/copy.ts` không đổi. Trang Chủ, Checklist, Cài đặt không bị đụng vì mọi luật đều nằm dưới `.library-page`.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`, `G3` chốt phương án A.
+- **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29 và chọn phương án A).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `node scripts/spec-lint.mjs`, `npm run build` hai lượt, kèm số đo trên app ở 1440×900 và 420×671.
