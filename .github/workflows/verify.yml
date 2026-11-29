@@ -23,7 +23,8 @@ jobs:
         with:
           node-version: 22
 
-      # No `cache: npm` on purpose: the repo ships pnpm-lock.yaml only (DEC-046).
+      # No `cache: npm` on purpose: this workflow still uses `npm install` rather than
+      # `npm ci`, so a lockfile cache would not be keyed on package-lock.json (DEC-048).
       - name: Install
         run: npm install --no-audit --no-fund
 

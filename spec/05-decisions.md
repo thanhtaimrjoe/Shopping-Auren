@@ -210,3 +210,29 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Quyết định:** Áp dụng `spec/09-process.md` (phân loại mức rủi ro **Nhỏ / Thường / Cao** và các cổng duyệt **G1–G7**, xác nhận bằng `Duyệt G<n>` hoặc `Trả lại G<n>: <lý do>` trên Issue/PR, kèm 3 dòng rút kinh nghiệm trước khi merge). Cập nhật `spec/00-index.md`, `AGENTS.md` và thêm mẫu Issue/PR trong `.github/` để thực thi nhất quán.
 - **Hệ quả:** Mọi thay đổi code/spec sau quyết định này đi theo luồng cổng tương ứng trong `spec/09-process.md`; AI không tự vượt cổng khi chưa có `Duyệt G<n>` từ PM/PO.
 - **decided_by:** AI-delegated (PO Yano yêu cầu áp dụng `09-process.md` ngày 2026-11-29; PO duyệt `Duyệt G6` — merged `main` tại commit `5036b2f`).
+
+## DEC-048 — Nâng Next.js lên 16.4.6; npm là trình quản lý gói duy nhất
+
+- **Bối cảnh:** `next@16.4.3` dính 7 advisory mức moderate (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf); mọi khoảng ảnh hưởng đều dừng ở `<=16.4.4`. `DEC-032` ghim "Next.js 16.4.3 … pnpm"; `DEC-046` chốt "không commit `package-lock.json`". Repo chỉ có `pnpm-lock.yaml`, nhưng máy dev và CI đều chạy `npm` → lockfile hiện không được dùng ở đâu.
+- **Quyết định (AI-delegated, PO chốt hướng 2026-11-29):**
+  1. `next` và `eslint-config-next` lên **`16.4.6`** — bản vá cùng minor, không breaking change, danh sách dependency chỉ khác version của `@next/env` và `@next/eslint-plugin-next`.
+  2. Trình quản lý gói duy nhất là **npm**; `packageManager` đổi `pnpm@11.25.0` → `npm@11.20.0`; commit **`package-lock.json`**; xoá `pnpm-lock.yaml`.
+  3. `.github/workflows/verify.yml` chỉ sửa **câu ghi chú** ở dòng 26 (lệnh CI giữ nguyên).
+- **Supersedes:**
+  - `DEC-032` — **chỉ hai vế** "Next.js 16.4.3" và "pnpm". Các vế còn lại (React 19.3.1, TypeScript 5.9.3, CSS global + next/font, lucide-react, ESLint 9, nhánh main, Vercel, công cụ test chưa chọn) **giữ nguyên**, không bị thay.
+  - `DEC-046` — **chỉ vế** "không commit `package-lock.json`" và "repo dùng `pnpm-lock.yaml`". Vế "CI chạy build/lint/spec-lint; harness PGlite ngoài lockfile" **giữ nguyên**.
+- **Lý do:** advisory không vá được nếu ở lại 16.4.3. Lockfile pnpm hiện là file chết — giữ nó nghĩa là CI và máy dev cài không kiểm soát, đúng thứ `DEC-046` muốn tránh. Chọn một trình quản lý gói đang thực sự được dùng (npm) thay vì cài thêm pnpm chỉ để giữ lockfile.
+- **Hệ quả:** `spec/03-ui-contract.md` và `src/` không đổi; từ nay lockfile để cập nhật là `package-lock.json`, pnpm không dùng nữa; các tham chiếu `DEC-032` còn lại (Next 16 App Router, không có test framework) vẫn đúng nên giữ nguyên.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS, không `supabase/migrations/`.
+- **Mức rủi ro:** Nhỏ theo `09-process.md` §2 sau DEC-049 (nâng bản vá cùng major); luồng `G1`, `G5`, `G6`.
+- **decided_by:** AI-delegated.
+- **Kiểm chứng:** dán ở G5 trên issue #37 — advisories bulk cho `next@16.4.6` = `{}`; `npm run build` exit 0 ngay lượt đầu; `npm run lint` exit 0; `node scripts/spec-lint.mjs` PASS; app chạy dev và đăng nhập thật.
+
+## DEC-049 — Nâng bản vá dependency cùng major là mức rủi ro "Nhỏ"
+
+- **Bối cảnh:** `09-process.md` §2 xếp "thêm dependency" vào mức **Cao** (G1 → G7) nhưng không nói gì về việc **nâng version** một gói đã có. Cách đọc chặt — mọi thay đổi `package.json` đều là "động vào dependency" — khiến việc như nâng Next.js 16.4.3 → 16.4.6 (cùng minor, không breaking change, issue #37) phải qua G2/G3/G7, tức bắt PO duyệt kế hoạch và hai phương án cho một lần `npm install`.
+- **Quyết định:** "Thêm dependency **mới**" chỉ áp dụng khi kéo một gói **chưa có** vào `package.json`. Nâng version của gói đã có, **cùng major và không breaking change**, xếp mức **Nhỏ** (G1, G5, G6) — vẫn phải có bằng chứng lệnh + output ở G5 và PO merge ở G6. Nâng major, nâng kèm breaking change, hoặc đổi trình quản lý gói / lockfile vẫn xếp **Cao** nếu nó là thay đổi kiến trúc; nếu chỉ là hệ quả kỹ thuật của một lần nâng bản vá thì ghi trong DEC kèm bằng chứng, không tách cổng riêng.
+- **Lý do:** Mức rủi ro phải phản ánh rủi ro thật. Một bản vá cùng minor có danh sách dependency gần như không đổi không đáng bắt PO duyệt thiết kế; còn nâng major thì đúng là cần. Giữ nguyên tắc "không chắc thì chọn mức cao hơn" cho các trường hợp còn lại.
+- **Hệ quả:** `09-process.md` §2 được sửa đúng một dòng bảng + một đoạn giải thích. Các luồng cũ không đổi; issue #37 chuyển từ Cao xuống Nhỏ, bỏ G2, G3, G7.
+- **decided_by:** AI-delegated (PO Yano chọn hướng này ngày 2026-11-29 khi hỏi lại vì sao một lần nâng bản vá phải qua đủ cổng).
+- **Kiểm chứng:** `npm run spec:lint` PASS sau khi sửa `09-process.md`; issue #37 là trường hợp áp dụng đầu tiên.

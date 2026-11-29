@@ -23,11 +23,13 @@ supersedes: []
 
 | Mức | Ví dụ | Cổng bắt buộc |
 |---|---|---|
-| Nhỏ | sửa CSS, câu chữ, bug không đổi hành vi đã chốt | G1, G5, G6 |
+| Nhỏ | sửa CSS, câu chữ, bug không đổi hành vi đã chốt; cập nhật bản vá dependency cùng major, không breaking change | G1, G5, G6 |
 | Thường | tính năng hoặc đổi hành vi | G1 → G6 |
-| Cao | schema, migration, RLS, auth, xoá dữ liệu, thêm dependency, đổi kiến trúc | G1 → G7 |
+| Cao | schema, migration, RLS, auth, xoá dữ liệu, thêm dependency mới, đổi major / breaking change, đổi kiến trúc | G1 → G7 |
 
 Không chắc mức nào thì chọn mức cao hơn.
+
+"Thêm dependency **mới**" là kéo một gói chưa có vào `package.json`. Nâng version của gói đã có trong cùng major, không breaking change, **không** tính là thêm dependency — xem DEC-049.
 
 ## 3. Các cổng
 
