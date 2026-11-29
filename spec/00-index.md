@@ -3,7 +3,7 @@ id: spec-index
 status: approved
 owner: Yano
 decided_by: AI-delegated
-updated: 2026-11-12
+updated: 2026-11-29
 supersedes: []
 ---
 
@@ -20,10 +20,11 @@ Nguồn sự thật duy nhất của dự án là **thư mục `spec/` này**. N
 | 02 | `02-behavior.md` | **App phải hành xử thế nào** (FR/BR/NFR/UC) | approved |
 | 03 | `03-ui-contract.md` | Màn hình, thành phần, câu chữ hiển thị | draft |
 | 04 | `04-data-contract.md` | Bảng, cột, RLS, RPC, ràng buộc | approved |
-| 05 | `05-decisions.md` | Quyết định & lịch sử thay thế | *P3 — chưa tạo* |
+| 05 | `05-decisions.md` | Quyết định & lịch sử thay thế | approved |
 | 06 | `06-verification.md` | Mỗi yêu cầu được kiểm chứng bằng gì | approved |
 | 07 | `07-operations.md` | Chạy, deploy, migration, sự cố | approved |
 | 08 | `08-gaps.md` | Code lệch spec ở đâu, xử lý thế nào | approved |
+| 09 | `09-process.md` | Quy trình có cổng duyệt (G1–G7) | draft |
 | — | `../AGENTS.md` | Hợp đồng làm việc cho AI agent | approved |
 
 ## Trước khi sửa code
@@ -31,6 +32,7 @@ Nguồn sự thật duy nhất của dự án là **thư mục `spec/` này**. N
 1. `01` để biết việc đó có thuộc phạm vi không.
 2. `02` để biết hành vi đúng; `03` nếu đụng giao diện; `04` nếu đụng DB.
 3. Không tìm thấy ID nào cho việc mình sắp làm → dừng, mở issue `question`.
+4. `09-process.md` (DEC-047) — chọn luồng theo mức rủi ro (Nhỏ / Thường / Cao) và đi qua đúng các cổng duyệt `G1`–`G7`.
 
 ## ID — bất biến, không đánh số lại
 

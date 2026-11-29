@@ -3,9 +3,9 @@ id: spec-decisions
 status: approved
 owner: Yano
 decided_by: PO
-updated: 2026-11-12
+updated: 2026-11-29
 supersedes: []
-note: "DEC-001…039 nhập từ Decision Log trên Notion ngày 2026-11-12 (bản rút gọn, giữ nguyên quyết định). DEC-040…046 phát sinh trong đợt refactor spec."
+note: "DEC-001…039 nhập từ Decision Log trên Notion ngày 2026-11-12 (bản rút gọn, giữ nguyên quyết định). DEC-040…046 phát sinh trong đợt refactor spec; DEC-047 áp dụng 09-process.md."
 ---
 
 # 05 — Nhật ký quyết định (append-only)
@@ -203,3 +203,10 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Quyết định:** CI chạy `npm install` + `next build` (sinh `LayoutProps`) + `lint` + `spec-lint`; **không** commit `package-lock.json`. Harness PGlite chạy ở job riêng khi pnpm có sẵn, hoặc chạy tay và ghi kết quả vào `06`.
 - **Lý do:** một lockfile duy nhất; tránh npm/pnpm đánh nhau; CI vẫn bắt được lỗi type-order (#11) và link/ID chết.
 - **decided_by:** AI-delegated.
+
+## DEC-047 — Áp dụng quy trình làm việc có cổng duyệt G1–G7 (`09-process.md`)
+
+- **Bối cảnh:** Repo đã có quy ước spec và kiểm chứng (`AGENTS.md`, `00-index.md`, `06-verification.md`), nhưng chưa có quy trình theo cổng để tách rõ quyền quyết định của PO/PM (Yano) với phần thực thi của AI theo từng mức rủi ro công việc.
+- **Quyết định:** Áp dụng `spec/09-process.md` (phân loại mức rủi ro **Nhỏ / Thường / Cao** và các cổng duyệt **G1–G7**, xác nhận bằng `Duyệt G<n>` hoặc `Trả lại G<n>: <lý do>` trên Issue/PR, kèm 3 dòng rút kinh nghiệm trước khi merge). Cập nhật `spec/00-index.md`, `AGENTS.md` và thêm mẫu Issue/PR trong `.github/` để thực thi nhất quán.
+- **Hệ quả:** Mọi thay đổi code/spec sau quyết định này đi theo luồng cổng tương ứng trong `spec/09-process.md`; AI không tự vượt cổng khi chưa có `Duyệt G<n>` từ PM/PO.
+- **decided_by:** AI-delegated (PO Yano yêu cầu áp dụng `09-process.md` ngày 2026-11-29; hiệu lực chính thức sau khi PO duyệt/merge).
