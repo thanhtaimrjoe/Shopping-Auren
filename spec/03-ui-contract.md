@@ -103,6 +103,7 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 **Inputs:** trạng thái phiên (đã/chưa đăng nhập), email tài khoản, screen hiện hành, có Active Checklist hay không.
 **Actions:** mở 4 tab; mở Cài đặt từ khối tài khoản; skip-link tới `#main-content`.
 **States:** chưa đăng nhập → chỉ render SC-01; đang tải phiên → màn hình loading; đã đăng nhập → shell + tab active; tab Checklist có chỉ báo khi có Active Checklist.
+**Lớp đáy trên màn hẹp:** `mobile-nav` là thanh cố định dưới cùng; một màn có thể đặt thêm thanh hành động dính **ngay trên** nó (`.home-dock`, `DEC-054`), thanh này nhường chỗ cho `safe-area-inset-bottom` và không che nội dung nhờ đệm đáy của trang.
 **Refs:** FR-01 (`Xem FR-01`), BR-01, DEC-030, DEC-044.
 
 ### CMP-02 — Authentication form
@@ -143,10 +144,12 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 **Refs:** BR-04, BR-15. Guard không xoá thay người dùng.
 
 ### CMP-08 — Weekly Plan board
+**Bố cục (một trục dọc, `DEC-054`):** mở đầu là hàng tiêu đề tuần (`COPY-35` + `COPY-36`) với nút chính `COPY-61` căn phải cùng hàng → sa bàn 7 ngày → khối `Sản phẩm` (`COPY-46`, `COPY-47`) → chân khối `COPY-62` căn phải. Chỉ có **một** nút `COPY-61` trong tầm nhìn: bản desktop ở hàng tiêu đề, bản mobile ở thanh dính đáy.
 **Inputs:** kế hoạch hiện tại (7 ngày + danh sách sản phẩm đã chọn).
 **Actions:** mở picker món cho một ngày; gỡ một món; kéo–thả món sang ngày khác; mở picker sản phẩm; gỡ sản phẩm; tạo danh sách; đặt lại mẫu.
-**States:** ngày trống (`COPY-37`); ngày đầy 3 món (nút thêm vẫn bấm được → thông báo `COPY-68`); chưa chọn sản phẩm (`COPY-52`); đang kéo; ngày đang là điểm thả.
-**Refs:** FR-05, BR-12, BR-14, AUR-04 (lỗ hổng kéo–thả).
+**States:** ngày trống (`COPY-37`); ngày đầy 3 món (nút thêm vẫn bấm được → thông báo `COPY-68`); chưa chọn sản phẩm (`COPY-52`); đang kéo; ngày đang là điểm thả. Đếm sản phẩm (`COPY-50`) chỉ hiện ở hàng đầu khối `Sản phẩm` và có xuống dòng riêng khi hẹp.
+**Nền tảng hẹp (≤ 800px):** sa bàn còn **một ngày tại một thời điểm** — dải tab 7 ngày (`T2…T7, CN`) chọn ngày đang hiện, mặc định ngày đầu tuần; thẻ ngày giữ nguyên nội dung, bộ kéo–thả chỉ chạy trong desktop. Nút `COPY-61` xuống thanh dính đáy nằm trên `mobile-nav` (`CMP-01`), nút ở hàng tiêu đề ẩn.
+**Refs:** FR-05, BR-12, BR-14, AUR-04 (lỗ hổng kéo–thả), DEC-054.
 
 ### CMP-09 — Meal picker
 **Inputs:** danh sách món của thư viện, từ khoá, ngày đích, kế hoạch ngày đó.
