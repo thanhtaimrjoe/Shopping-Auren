@@ -209,4 +209,4 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Bối cảnh:** Repo đã có quy ước spec và kiểm chứng (`AGENTS.md`, `00-index.md`, `06-verification.md`), nhưng chưa có quy trình theo cổng để tách rõ quyền quyết định của PO/PM (Yano) với phần thực thi của AI theo từng mức rủi ro công việc.
 - **Quyết định:** Áp dụng `spec/09-process.md` (phân loại mức rủi ro **Nhỏ / Thường / Cao** và các cổng duyệt **G1–G7**, xác nhận bằng `Duyệt G<n>` hoặc `Trả lại G<n>: <lý do>` trên Issue/PR, kèm 3 dòng rút kinh nghiệm trước khi merge). Cập nhật `spec/00-index.md`, `AGENTS.md` và thêm mẫu Issue/PR trong `.github/` để thực thi nhất quán.
 - **Hệ quả:** Mọi thay đổi code/spec sau quyết định này đi theo luồng cổng tương ứng trong `spec/09-process.md`; AI không tự vượt cổng khi chưa có `Duyệt G<n>` từ PM/PO.
-- **decided_by:** AI-delegated (PO Yano yêu cầu áp dụng `09-process.md` ngày 2026-11-29; hiệu lực chính thức sau khi PO duyệt/merge).
+- **decided_by:** AI-delegated (PO Yano yêu cầu áp dụng `09-process.md` ngày 2026-11-29; PO duyệt `Duyệt G6` — merged `main` tại commit `5036b2f`).

@@ -24,7 +24,7 @@ Nguồn sự thật duy nhất của dự án là **thư mục `spec/` này**. N
 | 06 | `06-verification.md` | Mỗi yêu cầu được kiểm chứng bằng gì | approved |
 | 07 | `07-operations.md` | Chạy, deploy, migration, sự cố | approved |
 | 08 | `08-gaps.md` | Code lệch spec ở đâu, xử lý thế nào | approved |
-| 09 | `09-process.md` | Quy trình có cổng duyệt (G1–G7) | draft |
+| 09 | `09-process.md` | Quy trình có cổng duyệt (G1–G7) | approved |
 | — | `../AGENTS.md` | Hợp đồng làm việc cho AI agent | approved |
 
 ## Trước khi sửa code

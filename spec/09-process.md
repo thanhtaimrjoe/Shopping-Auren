@@ -1,6 +1,6 @@
 ---
 id: spec-process
-status: draft
+status: approved
 owner: Yano
 decided_by: AI-delegated
 updated: 2026-11-29
@@ -9,7 +9,7 @@ supersedes: []
 
 # 09 — Quy trình có cổng duyệt
 
-Áp dụng sau khi DEC-047 được PO duyệt. File này chỉ nói **ai duyệt gì, khi nào**. Hành vi vẫn ở `02`, vận hành vẫn ở `07`.
+Áp dụng từ commit `5036b2f` (DEC-047, merged vào `main`). File này chỉ nói **ai duyệt gì, khi nào**. Hành vi vẫn ở `02`, vận hành vẫn ở `07`.
 
 ## 1. Vai trò
 
