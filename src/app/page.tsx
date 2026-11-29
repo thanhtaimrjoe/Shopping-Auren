@@ -267,9 +267,19 @@ export default function HomePage() {
   function ingredientUsage(ingredientId: string) {
     return data.meals.filter((meal) => meal.ingredientIds.includes(ingredientId)).map((meal) => meal.name);
   }
+  function mealIngredientNames(meal: Meal) {
+    return meal.ingredientIds
+      .map((ingredientId) => data.ingredients.find((ingredient) => ingredient.id === ingredientId)?.name)
+      .filter((name): name is string => Boolean(name));
+  }
   // Phụ đề row Thư viện. Nguyên liệu đang được món dùng: nhãn COPY-105 + danh sách dọc (BR-04.2).
+  // Món: nhãn COPY-104 + danh sách nguyên liệu dọc, một nguyên liệu mỗi dòng (BR-13, DEC-051).
   function entitySubtitle(entity: Ingredient | Meal | Product) {
-    if (selectedLibrary === 'meal') return <small>{fillCopy(copy['COPY-104'], { n: String((entity as Meal).ingredientIds.length) })}</small>;
+    if (selectedLibrary === 'meal') {
+      const names = mealIngredientNames(entity as Meal);
+      if (!names.length) return <small>{copy['COPY-38']}</small>;
+      return <><small>{copy['COPY-104']}</small><ul className="entity-usage">{names.map((name) => <li key={name}>{name}</li>)}</ul></>;
+    }
     if (selectedLibrary === 'product') return <small>{(entity as Product).category}</small>;
     const usedIn = ingredientUsage(entity.id);
     if (!usedIn.length) return <small>{copy['COPY-97']}</small>;

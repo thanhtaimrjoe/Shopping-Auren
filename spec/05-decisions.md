@@ -251,3 +251,18 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
 - **decided_by:** AI-delegated (PO Yano chốt cách hiển thị ngày 2026-11-29).
 - **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs`, kèm output kiểm tra trên app ở Thư viện → Nguyên liệu.
+
+## DEC-051 — Phụ đề row món: nhãn "Thành phần:" + danh sách nguyên liệu dọc thay cho câu đếm
+
+- **Bối cảnh:** `COPY-104` là câu nội suy `{n} nguyên liệu`, chỉ cho biết số lượng nên người dùng không thấy món gồm những gì; muốn xem phải mở form sửa. Ngày 2026-11-29 PO Yano yêu cầu đổi sang dạng nhãn `Thành phần:` rồi danh sách nguyên liệu gạch đầu dòng, mỗi nguyên liệu một dòng — cùng khuôn với thay đổi phụ đề row nguyên liệu ở DEC-050.
+- **Quyết định:**
+  1. `COPY-104` đổi thành nhãn tĩnh `Thành phần:` — không còn tham số nội suy.
+  2. Danh sách nguyên liệu của món là **dữ liệu**, render bằng `<ul className="entity-usage">` + một `<li>` mỗi nguyên liệu (tên tra từ `data.ingredients` theo `meal.ingredientIds`), ngay dưới nhãn trong ô phụ đề row món; không phải chuỗi UI mới nên không cần COPY ID mới. Danh sách giữ đúng thứ tự `ingredientIds` đã lưu.
+  3. Món chưa có nguyên liệu hiện `COPY-38` `Chưa có nguyên liệu` như món chip ở kế hoạch tuần (`:468`), không hiện nhãn rỗng.
+  4. Dùng lại nguyên tắc: với một món, mỗi nguyên liệu xuất hiện tối đa một lần (BR-13) nên danh sách không trùng.
+- **Lý do:** Nhãn + danh sách dọc cho thấy ngay thành phần của món và đọc được đầy đủ khi món có nhiều nguyên liệu, khớp thuật ngữ "Thành phần món" đã có trong `BR-13`. Giữ nhãn là COPY giúp chuỗi UI vẫn tập trung một chỗ; phần thay đổi theo dữ liệu ở ngoài bảng.
+- **Hệ quả:** `spec/03-ui-contract.md` dòng `COPY-104` đổi nội dung + ghi chú; `src/app/page.tsx` thêm `mealIngredientNames()` và đổi nhánh món trong `entitySubtitle()`; `src/lib/copy.ts` sinh lại từ bảng; `src/app/globals.css` không đổi (dùng lại `.entity-usage`). Chiều cao row món tăng theo số nguyên liệu; row đã có `min-height`, không cắt nội dung.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`.
+- **decided_by:** AI-delegated (PO Yano chốt cách hiển thị ngày 2026-11-29).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `npm run build`, `node scripts/spec-lint.mjs`, kèm output kiểm tra trên app ở Thư viện → Món ăn.

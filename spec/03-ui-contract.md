@@ -366,7 +366,7 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 | COPY-101 | Món ăn | nhãn tab nội bộ Thư viện (`:486`); tiêu đề dialog entity khi tạo món (`:558`); tiêu đề nhóm trong preview (`:541`) | trùng chuỗi → một ID |
 | COPY-102 | Tìm {món ăn\|nguyên liệu\|sản phẩm} | placeholder ô tìm của Thư viện, đổi theo tab (`:487`) | một khuôn, 3 biến thể |
 | COPY-103 | Thêm {món ăn\|nguyên liệu\|sản phẩm} | nút tạo ở empty state (`:488`); `aria-label` + `title` của FAB (`:489`) | một khuôn, 3 biến thể |
-| COPY-104 | {n} nguyên liệu | phụ đề row món (`:488`) | |
+| COPY-104 | Thành phần: | nhãn phụ đề row món; danh sách nguyên liệu của món hiện ngay dưới dạng `<ul className="entity-usage">`, mỗi nguyên liệu một dòng (`entitySubtitle()` trong `src/app/page.tsx`) | BR-13; danh sách dọc thay cho câu nội suy `{n} nguyên liệu` — DEC-051 |
 | COPY-105 | Được dùng trong món: | nhãn phụ đề row nguyên liệu đang được món tham chiếu; danh sách món hiện ngay dưới dạng `<ul className="entity-usage">`, mỗi món một dòng (`entitySubtitle()` trong `src/app/page.tsx`) | BR-04.2; danh sách dọc thay cho câu nội suy `{danh sách món}` — DEC-050 |
 | COPY-106 | Tên | nhãn trường tên trong form entity (`:509`) | |
 | COPY-107 | Tìm nguyên liệu | placeholder ô tìm nguyên liệu trong form món (`:509`) | |
