@@ -340,3 +340,19 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Mức rủi ro:** Nhỏ theo `09-process.md` §2 (chỉ CSS + bỏ một khối trình bày, không đổi hành vi đã chốt); luồng `G1, G5, G6`.
 - **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29).
 - **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `node scripts/spec-lint.mjs`, `npm run build` hai lượt, kèm số đo trên app ở 1440×900 và 420×671.
+
+## DEC-057 — Trang Chủ: bỏ phụ đề khối Sản phẩm và nhãn "được chọn cho tuần này"
+
+- **Bối cảnh:** Khối `Sản phẩm` của `CMP-08` sau `DEC-054` có hai dòng chữ phụ: phụ đề "Sản phẩm cần mua trong tuần này." (`COPY-47`) dưới tiêu đề `COPY-46`, và phụ chú "· được chọn cho tuần này" (`COPY-50`) cạnh số sản phẩm trong hàng đầu `.product-panel`. Ngày 2026-11-29, sau khi xem bản dựng, PO Yano yêu cầu **"bỏ thẻ này và thẻ có chữ 'được chọn cho tuần này'"**, chỉ vào đúng phụ đề `COPY-47`. Phụ đề lặp lại điều tiêu đề "Sản phẩm" ngay trên đã nói, còn phụ chú lặp lại bối cảnh tuần mà cả màn đã nêu từ `COPY-35`; cả hai là chuỗi cứng trong `src/app/page.tsx` chứ không đọc từ `copy[...]` — nợ cũ, không phải chỗ phát sinh của lần này.
+- **Quyết định:**
+  1. Bỏ hẳn `<p>` phụ đề khỏi `.section-heading`; khối chỉ còn `<h2>Sản phẩm</h2>` (`COPY-46`), và `.section-heading` thôi là hàng flex hai cột.
+  2. Bỏ hẳn `<span>` phụ chú và luôn cả lớp bọc `.product-panel-title`: hàng đầu `.product-panel` giờ là `<b>{n} sản phẩm</b>` + liên kết `COPY-48`, hai phần tử trực tiếp của `.product-panel-heading`.
+  3. Dọn CSS chỉ phục vụ hai chuỗi đó: `.section-heading` mất `display: flex` cùng `align-items/justify-content/gap`, còn lại mỗi `margin-bottom`; xoá hai luật `.section-heading p:not(.eyebrow)` (khối chính và ≤ 800px), hai luật `.product-panel-title` (khối chính và ≤ 800px), và luật `.section-heading { align-items: center; }` ở ≤ 410px.
+  4. Hàng đầu `.product-panel` giữ `flex-wrap: nowrap` ở mọi bề rộng như `DEC-054` đã chốt; bỏ ghi chú "xuống dòng riêng khi hẹp" khỏi `CMP-08`.
+- **Lý do:** Hai dòng chữ đó không thêm thông tin nào mà vẫn chiếm hai tầng chữ phụ trong khối ngắn nhất của Trang Chủ, làm khối Sản phẩm nặng hơn phần sa bàn phía trên. Bỏ đi thì tiêu đề đứng một mình, hàng đầu panel còn đúng hai thứ cần bấm/đọc (số lượng, lối mở picker), và trên màn 420px tiết kiệm được 20px chiều cao.
+- **Hệ quả:** `src/app/page.tsx:544` gọn lại một dòng (mất `<p>` phụ đề, mất `.product-panel-title`); `src/app/globals.css` mất sáu luật như mục 3. `spec/03-ui-contract.md`: `CMP-08` viết lại mục "Bố cục" (thêm `DEC-057`, khối `Sản phẩm` chỉ còn `COPY-46` + panel viền), mục "States" (câu đếm sản phẩm là chữ đậm đầu hàng, không còn nhãn phụ, không còn xuống dòng), `Refs` thêm `DEC-057`; bảng COPY đánh dấu `COPY-47` và `COPY-50` là *không còn dùng*. **Không** thêm chuỗi UI mới, **không** xoá hay đánh số lại ID: hai dòng vẫn nằm trong bảng và `src/lib/copy.ts` không đổi (khoá chết, dọn ở lần rà COPY sau). Chuỗi đếm sản phẩm trong code vẫn là chuỗi cứng — nợ cũ, ngoài phạm vi DEC này. Checklist, Thư viện, Cài đặt không bị đụng.
+- **Supersedes:** một phần `DEC-054` — mục 1 (khối `Sản phẩm` có `COPY-47`) và phần `.product-panel-title` trong "Hệ quả". Các mục còn lại của `DEC-054` giữ nguyên hiệu lực.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Nhỏ theo `09-process.md` §2 (chỉ bỏ hai chuỗi trình bày + CSS đi kèm, không đổi hành vi đã chốt); luồng `G1, G5, G6`.
+- **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `node scripts/spec-lint.mjs`, `npm run build` hai lượt, kèm số đo trên app ở 1440×900 và 420×671.

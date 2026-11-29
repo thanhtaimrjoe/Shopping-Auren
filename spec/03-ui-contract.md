@@ -147,12 +147,12 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 **Refs:** BR-04, BR-15. Guard không xoá thay người dùng.
 
 ### CMP-08 — Weekly Plan board
-**Bố cục (một trục dọc, `DEC-054`):** mở đầu là hàng tiêu đề tuần (`COPY-35` + `COPY-36`) với nút chính `COPY-61` căn phải cùng hàng → sa bàn 7 ngày → khối `Sản phẩm` (`COPY-46`, `COPY-47`) → chân khối `COPY-62` căn phải. Chỉ có **một** nút `COPY-61` trong tầm nhìn: bản desktop ở hàng tiêu đề, bản mobile ở thanh dính đáy.
+**Bố cục (một trục dọc, `DEC-054`, `DEC-057`):** mở đầu là hàng tiêu đề tuần (`COPY-35` + `COPY-36`) với nút chính `COPY-61` căn phải cùng hàng → sa bàn 7 ngày → khối `Sản phẩm`: tiêu đề `COPY-46` đứng một mình, dưới là `.product-panel` có viền, hàng đầu gồm số sản phẩm + liên kết `COPY-48` → chân khối `COPY-62` căn phải. Không có phụ đề dưới `COPY-46`, không có nhãn phụ cạnh số sản phẩm (`DEC-057`). Chỉ có **một** nút `COPY-61` trong tầm nhìn: bản desktop ở hàng tiêu đề, bản mobile ở thanh dính đáy.
 **Inputs:** kế hoạch hiện tại (7 ngày + danh sách sản phẩm đã chọn).
 **Actions:** mở picker món cho một ngày; gỡ một món; kéo–thả món sang ngày khác; mở picker sản phẩm; gỡ sản phẩm; tạo danh sách; đặt lại mẫu.
-**States:** ngày trống (`COPY-37`); ngày đầy 3 món (nút thêm vẫn bấm được → thông báo `COPY-68`); chưa chọn sản phẩm (`COPY-52`); đang kéo; ngày đang là điểm thả. Đếm sản phẩm (`COPY-50`) chỉ hiện ở hàng đầu khối `Sản phẩm` và có xuống dòng riêng khi hẹp.
+**States:** ngày trống (`COPY-37`); ngày đầy 3 món (nút thêm vẫn bấm được → thông báo `COPY-68`); chưa chọn sản phẩm (`COPY-52`); đang kéo; ngày đang là điểm thả. Đếm sản phẩm (`n sản phẩm`) là chữ đậm đầu hàng `.product-panel-heading`, đứng cạnh liên kết `COPY-48`; ở ≤ 800px hàng này không xuống dòng, liên kết không co.
 **Nền tảng hẹp (≤ 800px):** sa bàn còn **một ngày tại một thời điểm** — dải tab 7 ngày (`T2…T7, CN`) chọn ngày đang hiện, mặc định ngày đầu tuần; thẻ ngày giữ nguyên nội dung, bộ kéo–thả chỉ chạy trong desktop. Nút `COPY-61` xuống thanh dính đáy nằm trên `mobile-nav` (`CMP-01`), nút ở hàng tiêu đề ẩn.
-**Refs:** FR-05, BR-12, BR-14, AUR-04 (lỗ hổng kéo–thả), DEC-054.
+**Refs:** FR-05, BR-12, BR-14, AUR-04 (lỗ hổng kéo–thả), DEC-054, DEC-057.
 
 ### CMP-09 — Meal picker
 **Inputs:** danh sách món của thư viện, từ khoá, ngày đích, kế hoạch ngày đó.
@@ -305,10 +305,10 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 | COPY-44 | Đã thêm | nhãn trạng thái món/sản phẩm đã có trong kế hoạch (`:500`, `:501`) | |
 | COPY-45 | Thêm món ăn · {ngày} | tiêu đề dialog Meal picker (`:550`) | |
 | COPY-46 | Sản phẩm | tiêu đề khối sản phẩm (`:470`); tiêu đề nhóm trong Checklist (`:531`, `:545`) | trùng chuỗi → một ID |
-| COPY-47 | Sản phẩm cần mua trong tuần này. | phụ đề khối sản phẩm (`:470`) | |
+| COPY-47 | Sản phẩm cần mua trong tuần này. | *không còn dùng* — phụ đề khối sản phẩm đã bỏ (`DEC-057`) | ID giữ nguyên, không tái sử dụng |
 | COPY-48 | Chọn sản phẩm | nút mở Product picker (`:470`); tiêu đề dialog Product picker (`:551`) | |
 | COPY-49 | {n} sản phẩm | đếm ở đầu panel sản phẩm (`:470`) | |
-| COPY-50 | · được chọn cho tuần này | phụ chú cạnh số sản phẩm (`:470`) | |
+| COPY-50 | · được chọn cho tuần này | *không còn dùng* — phụ chú cạnh số sản phẩm đã bỏ (`DEC-057`) | ID giữ nguyên, không tái sử dụng |
 | COPY-51 | Bỏ {tên sản phẩm} | `aria-label` nút X trên chip sản phẩm (`:470`) | |
 | COPY-52 | Chưa có sản phẩm nào được chọn. | empty state trong panel sản phẩm (`:470`) | |
 | COPY-53 | Tìm và chọn nhiều sản phẩm từ thư viện cho kế hoạch tuần. | câu dẫn dialog Product picker (`:501`) | |
