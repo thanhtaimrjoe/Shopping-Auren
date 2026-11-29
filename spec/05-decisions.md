@@ -325,3 +325,18 @@ Phân quyền: `decided_by: PO` cho quyết định kinh doanh; `decided_by: AI-
 - **Mức rủi ro:** Thường theo `09-process.md` §2 (đổi hành vi người dùng thấy); luồng `G1 → G6`, `G3` chốt phương án A.
 - **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29 và chọn phương án A).
 - **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `node scripts/spec-lint.mjs`, `npm run build` hai lượt, kèm số đo trên app ở 1440×900 và 420×671.
+
+## DEC-056 — Thư viện: bỏ hàng tiêu đề, dải tab loại là phần trên cùng
+
+- **Bối cảnh:** `DEC-055` mục 1 đặt hàng tiêu đề `COPY-33` + phụ đề ba loại lên đầu màn Thư viện. Ngày 2026-11-29, sau khi xem bản đã dựng trên màn hẹp, PO Yano yêu cầu **"bỏ block heading"** ở Thư viện: tiêu đề "Thư viện" đã nằm sẵn ở tab điều hướng đang chọn (sidebar và thanh đáy), còn phụ đề ba loại lặp lại đúng ba nhãn của dải tab ngay dưới nó — hai dòng chữ không mang thêm thông tin mà đẩy nội dung thật xuống.
+- **Quyết định:**
+  1. Bỏ hẳn `<div className="page-heading">` khỏi vùng Thư viện trong `src/app/page.tsx`; **dải tab loại** là phần tử đầu tiên của màn, tiếp theo là thanh công cụ, danh sách và empty state như `DEC-055`.
+  2. Bỏ các luật CSS chỉ phục vụ hàng tiêu đề đó: `.library-page .page-heading` và `.library-page .page-heading h1` ở khối chính, `.library-page .page-heading { align-items: center; }` trong `@media (max-width: 800px)`.
+  3. Giữ nguyên trục `min(780px, 100%)`, thanh công cụ một hàng (xếp dọc ở ≤ 800px), card entity một cột, empty state và nút nổi theo `DEC-055`/`DEC-053`. Khoảng đệm đỉnh của `.page-content` (31px; 22px ở ≤ 800px) đã đủ làm khoảng thở trên dải tab nên **không** thêm luật đệm riêng.
+- **Lý do:** Mỗi màn có một và chỉ một chỗ nói "bạn đang ở đâu"; ở Thư viện chỗ đó là tab điều hướng đang tô đậm. Bỏ hàng tiêu đề làm màn bắt đầu đúng bằng thứ người dùng cần dùng (chọn loại), giữ nguyên nhịp trục dọc mà `DEC-055` đã chốt, và trên điện thoại tiết kiệm được 59px chiều cao màn hình cho danh sách.
+- **Hệ quả:** `src/app/page.tsx` vùng Thư viện mất một dòng markup; `src/app/globals.css` mất hai luật ở khối `.library-page` và một luật trong `@media (max-width: 800px)`. `spec/03-ui-contract.md` sửa mục "Bố cục" của `CMP-03` (không có hàng tiêu đề, dải tab loại đứng đầu) và thêm `DEC-056` vào `Refs`. **Không** thêm hay bỏ chuỗi UI: `COPY-33` vẫn là nhãn tab điều hướng (`page.tsx:29`), `COPY-101`/`COPY-97`/`COPY-46` vẫn là nhãn ba tab loại; `src/lib/copy.ts` không đổi. Trang Chủ, Checklist, Cài đặt không bị đụng.
+- **Supersedes:** một phần `DEC-055` (mục 1 — phần "hàng tiêu đề"); các mục 2–4 của `DEC-055` giữ nguyên hiệu lực.
+- **Ảnh hưởng dữ liệu:** không — không bảng, không cột, không migration, không RLS.
+- **Mức rủi ro:** Nhỏ theo `09-process.md` §2 (chỉ CSS + bỏ một khối trình bày, không đổi hành vi đã chốt); luồng `G1, G5, G6`.
+- **decided_by:** AI-delegated (PO Yano yêu cầu ngày 2026-11-29).
+- **Kiểm chứng:** dán ở G5 — `npx tsc --noEmit`, `npm run lint`, `node scripts/spec-lint.mjs`, `npm run build` hai lượt, kèm số đo trên app ở 1440×900 và 420×671.

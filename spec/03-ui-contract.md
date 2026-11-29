@@ -113,14 +113,14 @@ Chỉ inputs / actions / states. Mọi điều kiện nghiệp vụ ghi bằng t
 **Refs:** FR-01, UC-01, BR-01, NFR-02.
 
 ### CMP-03 — Library list & entity row
-**Bố cục (một trục dọc, `DEC-055`):** hàng tiêu đề `COPY-33` + phụ đề ba loại (`COPY-101` · `COPY-97` · `COPY-46`, căn trái) → dải tab loại (`COPY-101`/`COPY-97`/`COPY-46` kèm số lượng) → thanh công cụ **một hàng**: ô tìm (`COPY-102`, co giãn) + bộ lọc danh mục/nguyên liệu (rộng cố định) → danh sách **một cột**. Mọi khối trên cùng một trục rộng `min(780px, 100%)`; danh sách **không** chia hai cột ở màn rộng (khác quy tắc `.entity-list` chung).
+**Bố cục (một trục dọc, `DEC-055`, `DEC-056`):** **không có hàng tiêu đề** — phần trên cùng của màn là dải tab loại (`COPY-101`/`COPY-97`/`COPY-46` kèm số lượng) → thanh công cụ **một hàng**: ô tìm (`COPY-102`, co giãn) + bộ lọc danh mục/nguyên liệu (rộng cố định) → danh sách **một cột**. Mọi khối trên cùng một trục rộng `min(780px, 100%)`; danh sách **không** chia hai cột ở màn rộng (khác quy tắc `.entity-list` chung).
 **Row (`.entity-row`):** một card viền 1px, bo 14px, nền giấy; tên entity đậm + ô phụ đề, cụm sửa/xoá căn phải cùng hàng; chiều cao tối thiểu 74px, cao hơn khi phụ đề nhiều dòng.
 **Inputs:** tập Nguyên liệu / Món ăn / Sản phẩm của tài khoản; tab nội bộ; từ khoá; bộ lọc danh mục (Sản phẩm) hoặc bộ lọc nguyên liệu (Món ăn).
 **Actions:** đổi loại; tìm; lọc; mở form sửa; mở xác nhận xoá; mở form tạo.
 **Variants:** row Nguyên liệu (kèm danh sách món đang dùng, `COPY-105`); row Món ăn (kèm danh sách thành phần, `COPY-104`); row Sản phẩm (kèm danh mục).
 **States:** có dữ liệu; có filter/từ khoá nhưng 0 kết quả (`COPY-60`, nút nổi thêm vẫn hiện); thư viện rỗng — icon + tiêu đề `COPY-153` + câu dẫn `COPY-154…156` theo tab + nút tạo `COPY-103` (nút nổi `.library-add-fab` **ẩn** vì nút trong card đã đủ, `DEC-053`); row đang chờ xoá.
 **Nền tảng hẹp (≤ 800px):** thanh công cụ xếp dọc — ô tìm và bộ lọc mỗi cái một hàng, cùng rộng bằng trục; dải tab và card rỗng cũng rộng hết trục.
-**Refs:** FR-02–FR-04, BR-02–BR-04, BR-10, DEC-055.
+**Refs:** FR-02–FR-04, BR-02–BR-04, BR-10, DEC-055, DEC-056.
 
 ### CMP-04 — Entity form
 **Inputs:** tên; với Món ăn: tập nguyên liệu; với Sản phẩm: một danh mục; entity đang sửa (nếu có).
