@@ -367,8 +367,8 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .home-dock .button { width: 100%; min-height: 48px; box-shadow: 0 4px 14px rgba(63,81,64,.18); }
   .home-footer { justify-content: center; margin-top: 18px; }
   .week-day-tabs { display: flex; align-items: stretch; justify-content: space-between; gap: 5px; margin: 0 0 15px; }
-  .week-day-tabs button { display: grid; justify-items: center; align-content: start; gap: 4px; flex: 1 1 0; min-width: 0; min-height: 48px; padding: 5px 2px; border: 0; border-radius: 11px; color: #343932; background: transparent; cursor: pointer; }
-  .week-day-tabs button b { font-size: 11px; font-weight: 700; }
+  .week-day-tabs button { display: grid; justify-items: center; align-content: center; gap: 4px; flex: 1 1 0; min-width: 0; min-height: 48px; padding: 5px 2px; border: 0; border-radius: 11px; color: #343932; background: transparent; cursor: pointer; }
+  .week-day-tabs button b { font-size: 14px; font-weight: 700; }
   .week-day-tabs button.active { color: #fff; background: var(--forest); box-shadow: 0 3px 10px rgba(63,81,64,.16); }
   .day-grid { grid-template-columns: 1fr; gap: 9px; }
   .day-card:not(.active-day) { display: none; }
